@@ -2,7 +2,7 @@ import csv
 import random
 from datetime import datetime, timedelta
 
-OUTPUT_FILE = "data/security_events.csv"
+OUTPUT_FILE = "data/sample_security_events.csv"
 
 def generate_events():
     events = []

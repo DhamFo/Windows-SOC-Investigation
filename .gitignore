@@ -1,7 +1,22 @@
+# Actual Windows security data - NEVER upload
+data/real_*.csv
+data/*.evtx
+data/real_*.json
+
+# Real investigation reports
+reports/*
+!reports/.gitkeep
+
+# Python generated files
 __pycache__/
-*.py[cod]
+*.pyc
 .venv/
 venv/
+
+# Local secrets and configuration
+.env
+*.key
+*.pem
+
+# IDE files
 .vscode/
-.DS_Store
-Thumbs.db
