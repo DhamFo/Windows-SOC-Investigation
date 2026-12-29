@@ -1,7 +1,7 @@
 # Actual Windows security data - NEVER upload
 data/real_*.csv
 data/*.evtx
-data/real_*.json
+data/*.json
 
 # Real investigation reports
 reports/*

@@ -1,39 +1,36 @@
 TimeCreated,EventID,AccountName,SourceIP,LogonType,ProcessName,Message
-2026-12-29 09:06:00,4624,james,192.168.1.14,2,winlogon.exe,An account was successfully logged on.
-2026-12-29 09:11:00,4634,james,192.168.1.14,2,-,An account was logged off.
-2026-12-29 09:13:00,4624,alice,192.168.1.14,2,winlogon.exe,An account was successfully logged on.
-2026-12-29 09:16:00,4624,bob,192.168.1.22,2,winlogon.exe,An account was successfully logged on.
-2026-12-29 09:18:00,4634,alice,192.168.1.14,2,-,An account was logged off.
-2026-12-29 09:18:00,4624,james,192.168.1.10,2,winlogon.exe,An account was successfully logged on.
-2026-12-29 09:19:00,4624,james,192.168.1.14,2,winlogon.exe,An account was successfully logged on.
-2026-12-29 09:20:00,4624,bob,192.168.1.14,2,winlogon.exe,An account was successfully logged on.
-2026-12-29 09:21:00,4634,bob,192.168.1.22,2,-,An account was logged off.
-2026-12-29 09:23:00,4634,james,192.168.1.10,2,-,An account was logged off.
-2026-12-29 09:24:00,4624,james,192.168.1.22,2,winlogon.exe,An account was successfully logged on.
-2026-12-29 09:24:00,4634,james,192.168.1.14,2,-,An account was logged off.
-2026-12-29 09:25:00,4634,bob,192.168.1.14,2,-,An account was logged off.
-2026-12-29 09:26:00,4624,bob,192.168.1.22,2,winlogon.exe,An account was successfully logged on.
-2026-12-29 09:26:00,4624,alice,192.168.1.14,2,winlogon.exe,An account was successfully logged on.
-2026-12-29 09:29:00,4634,james,192.168.1.22,2,-,An account was logged off.
-2026-12-29 09:31:00,4624,bob,192.168.1.14,2,winlogon.exe,An account was successfully logged on.
-2026-12-29 09:31:00,4634,bob,192.168.1.22,2,-,An account was logged off.
-2026-12-29 09:31:00,4634,alice,192.168.1.14,2,-,An account was logged off.
-2026-12-29 09:36:00,4634,bob,192.168.1.14,2,-,An account was logged off.
-2026-12-29 09:38:00,4624,bob,192.168.1.10,2,winlogon.exe,An account was successfully logged on.
-2026-12-29 09:39:00,4624,bob,192.168.1.14,2,winlogon.exe,An account was successfully logged on.
-2026-12-29 09:43:00,4634,bob,192.168.1.10,2,-,An account was logged off.
-2026-12-29 09:44:00,4624,bob,192.168.1.14,2,winlogon.exe,An account was successfully logged on.
-2026-12-29 09:44:00,4634,bob,192.168.1.14,2,-,An account was logged off.
-2026-12-29 09:49:00,4634,bob,192.168.1.14,2,-,An account was logged off.
-2026-12-29 09:50:00,4624,james,192.168.1.22,2,winlogon.exe,An account was successfully logged on.
-2026-12-29 09:52:00,4624,james,192.168.1.14,2,winlogon.exe,An account was successfully logged on.
-2026-12-29 09:55:00,4634,james,192.168.1.22,2,-,An account was logged off.
-2026-12-29 09:57:00,4634,james,192.168.1.14,2,-,An account was logged off.
-2026-12-29 09:59:00,4624,alice,192.168.1.14,2,winlogon.exe,An account was successfully logged on.
-2026-12-29 10:02:00,4624,alice,192.168.1.14,2,winlogon.exe,An account was successfully logged on.
-2026-12-29 10:04:00,4634,alice,192.168.1.14,2,-,An account was logged off.
-2026-12-29 10:07:00,4634,alice,192.168.1.14,2,-,An account was logged off.
-2026-12-29 10:12:00,4624,alice,192.168.1.10,2,winlogon.exe,An account was successfully logged on.
+2026-12-29 09:07:00,4624,alice,192.168.1.22,2,winlogon.exe,An account was successfully logged on.
+2026-12-29 09:07:00,4624,bob,192.168.1.10,2,winlogon.exe,An account was successfully logged on.
+2026-12-29 09:08:00,4624,james,192.168.1.10,2,winlogon.exe,An account was successfully logged on.
+2026-12-29 09:12:00,4634,alice,192.168.1.22,2,-,An account was logged off.
+2026-12-29 09:12:00,4634,bob,192.168.1.10,2,-,An account was logged off.
+2026-12-29 09:13:00,4634,james,192.168.1.10,2,-,An account was logged off.
+2026-12-29 09:17:00,4624,alice,192.168.1.10,2,winlogon.exe,An account was successfully logged on.
+2026-12-29 09:19:00,4624,james,192.168.1.22,2,winlogon.exe,An account was successfully logged on.
+2026-12-29 09:22:00,4634,alice,192.168.1.10,2,-,An account was logged off.
+2026-12-29 09:23:00,4624,alice,192.168.1.10,2,winlogon.exe,An account was successfully logged on.
+2026-12-29 09:24:00,4634,james,192.168.1.22,2,-,An account was logged off.
+2026-12-29 09:27:00,4624,james,192.168.1.14,2,winlogon.exe,An account was successfully logged on.
+2026-12-29 09:28:00,4634,alice,192.168.1.10,2,-,An account was logged off.
+2026-12-29 09:32:00,4634,james,192.168.1.14,2,-,An account was logged off.
+2026-12-29 09:38:00,4624,alice,192.168.1.10,2,winlogon.exe,An account was successfully logged on.
+2026-12-29 09:43:00,4634,alice,192.168.1.10,2,-,An account was logged off.
+2026-12-29 09:44:00,4624,james,192.168.1.14,2,winlogon.exe,An account was successfully logged on.
+2026-12-29 09:48:00,4624,james,192.168.1.22,2,winlogon.exe,An account was successfully logged on.
+2026-12-29 09:49:00,4634,james,192.168.1.14,2,-,An account was logged off.
+2026-12-29 09:53:00,4634,james,192.168.1.22,2,-,An account was logged off.
+2026-12-29 09:54:00,4624,bob,192.168.1.22,2,winlogon.exe,An account was successfully logged on.
+2026-12-29 09:55:00,4624,alice,192.168.1.14,2,winlogon.exe,An account was successfully logged on.
+2026-12-29 09:56:00,4624,james,192.168.1.14,2,winlogon.exe,An account was successfully logged on.
+2026-12-29 09:58:00,4624,alice,192.168.1.22,2,winlogon.exe,An account was successfully logged on.
+2026-12-29 09:58:00,4624,james,192.168.1.10,2,winlogon.exe,An account was successfully logged on.
+2026-12-29 09:59:00,4634,bob,192.168.1.22,2,-,An account was logged off.
+2026-12-29 10:00:00,4634,alice,192.168.1.14,2,-,An account was logged off.
+2026-12-29 10:01:00,4634,james,192.168.1.14,2,-,An account was logged off.
+2026-12-29 10:03:00,4634,alice,192.168.1.22,2,-,An account was logged off.
+2026-12-29 10:03:00,4634,james,192.168.1.10,2,-,An account was logged off.
+2026-12-29 10:03:00,4624,james,192.168.1.14,2,winlogon.exe,An account was successfully logged on.
+2026-12-29 10:08:00,4634,james,192.168.1.14,2,-,An account was logged off.
 2026-12-29 10:12:00,4625,admin,208.0.113.45,10,-,An account failed to log on. Bad password.
 2026-12-29 10:12:15,4625,admin,208.0.113.45,10,-,An account failed to log on. Bad password.
 2026-12-29 10:12:30,4625,admin,208.0.113.45,10,-,An account failed to log on. Bad password.
@@ -43,19 +40,22 @@ TimeCreated,EventID,AccountName,SourceIP,LogonType,ProcessName,Message
 2026-12-29 10:13:32,4672,admin,208.0.113.45,10,-,Special privileges assigned to new logon.
 2026-12-29 10:15:30,4720,svc_backup,LOCAL,-,net.exe,A user account was created by admin.
 2026-12-29 10:15:50,4732,svc_backup,LOCAL,-,net.exe,Member added to security-enabled local group: Administrators.
+2026-12-29 10:16:00,4624,bob,192.168.1.14,2,winlogon.exe,An account was successfully logged on.
 2026-12-29 10:16:30,4688,svc_backup,LOCAL,-,powershell.exe -enc UwB0AGEAcgB0AC0AUAByAG8AYwBlAHMAcwA=,A new process has been created.
-2026-12-29 10:17:00,4634,alice,192.168.1.10,2,-,An account was logged off.
-2026-12-29 10:22:00,4624,james,192.168.1.14,2,winlogon.exe,An account was successfully logged on.
-2026-12-29 10:25:00,4624,alice,192.168.1.22,2,winlogon.exe,An account was successfully logged on.
-2026-12-29 10:27:00,4634,james,192.168.1.14,2,-,An account was logged off.
-2026-12-29 10:30:00,4634,alice,192.168.1.22,2,-,An account was logged off.
-2026-12-29 10:34:00,4624,alice,192.168.1.10,2,winlogon.exe,An account was successfully logged on.
-2026-12-29 10:39:00,4634,alice,192.168.1.10,2,-,An account was logged off.
-2026-12-29 10:42:00,4624,bob,192.168.1.22,2,winlogon.exe,An account was successfully logged on.
-2026-12-29 10:45:00,4624,alice,192.168.1.22,2,winlogon.exe,An account was successfully logged on.
-2026-12-29 10:47:00,4634,bob,192.168.1.22,2,-,An account was logged off.
-2026-12-29 10:48:00,4624,bob,192.168.1.22,2,winlogon.exe,An account was successfully logged on.
-2026-12-29 10:48:00,4624,james,192.168.1.14,2,winlogon.exe,An account was successfully logged on.
-2026-12-29 10:50:00,4634,alice,192.168.1.22,2,-,An account was logged off.
-2026-12-29 10:53:00,4634,bob,192.168.1.22,2,-,An account was logged off.
-2026-12-29 10:53:00,4634,james,192.168.1.14,2,-,An account was logged off.
+2026-12-29 10:18:00,4624,bob,192.168.1.10,2,winlogon.exe,An account was successfully logged on.
+2026-12-29 10:20:00,4624,bob,192.168.1.14,2,winlogon.exe,An account was successfully logged on.
+2026-12-29 10:21:00,4634,bob,192.168.1.14,2,-,An account was logged off.
+2026-12-29 10:23:00,4634,bob,192.168.1.10,2,-,An account was logged off.
+2026-12-29 10:25:00,4634,bob,192.168.1.14,2,-,An account was logged off.
+2026-12-29 10:25:00,4624,james,192.168.1.10,2,winlogon.exe,An account was successfully logged on.
+2026-12-29 10:25:00,4624,bob,192.168.1.10,2,winlogon.exe,An account was successfully logged on.
+2026-12-29 10:28:00,4624,bob,192.168.1.22,2,winlogon.exe,An account was successfully logged on.
+2026-12-29 10:30:00,4634,james,192.168.1.10,2,-,An account was logged off.
+2026-12-29 10:30:00,4634,bob,192.168.1.10,2,-,An account was logged off.
+2026-12-29 10:33:00,4634,bob,192.168.1.22,2,-,An account was logged off.
+2026-12-29 10:38:00,4624,bob,192.168.1.14,2,winlogon.exe,An account was successfully logged on.
+2026-12-29 10:43:00,4634,bob,192.168.1.14,2,-,An account was logged off.
+2026-12-29 10:52:00,4624,alice,192.168.1.22,2,winlogon.exe,An account was successfully logged on.
+2026-12-29 10:57:00,4634,alice,192.168.1.22,2,-,An account was logged off.
+2026-12-29 10:58:00,4624,alice,192.168.1.14,2,winlogon.exe,An account was successfully logged on.
+2026-12-29 11:03:00,4634,alice,192.168.1.14,2,-,An account was logged off.
