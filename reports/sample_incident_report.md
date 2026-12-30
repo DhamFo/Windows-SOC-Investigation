@@ -1,6 +1,6 @@
 # Windows SOC Incident Investigation
 
-Total incidents: 3
+Total incidents: 2
 
 ---
 
@@ -25,29 +25,6 @@ Total incidents: 3
   - MITRE Technique: Not Mapped
   - Technique ID: N/A
   - Sub-technique: N/A
-  - Sub-technique ID: N/A
-
-
-### Investigation conclusion
-
-Suspicious activity requires review.
-
----
-
-- Account: ('admin', '208.0.113.45')
-- Risk score: 35/100
-- Severity: MEDIUM
-- First seen: 2026-12-29 10:12:30
-- Last seen: 2026-12-29 10:12:30
-- Related alerts: 1
-
-### Investigation timeline
-
-- **2026-12-29 10:12:30** -Successful login after 3 failed attempts CRITICAL
-  - MITRE Tactic: Initial Access
-  - MITRE Technique: Valid Accounts
-  - Technique ID: T1078
-  - Sub-technique: Not specified
   - Sub-technique ID: N/A
 
 

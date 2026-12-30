@@ -1,0 +1,11 @@
+﻿Incident ID,Timestamp,Event ID,Event Type,Account,Source IP,Process Name,Logon Type,Message,Classification
+INC-001,2026-12-29 10:12:00,4625,Failed Login,admin,208.0.113.45,-,10,An account failed to log on. Bad password.,CONTEXT
+INC-001,2026-12-29 10:12:15,4625,Failed Login,admin,208.0.113.45,-,10,An account failed to log on. Bad password.,CONTEXT
+INC-001,2026-12-29 10:12:30,4625,Failed Login,admin,208.0.113.45,-,10,An account failed to log on. Bad password.,SUSPICIOUS
+INC-001,2026-12-29 10:12:45,4625,Failed Login,admin,208.0.113.45,-,10,An account failed to log on. Bad password.,CONTEXT
+INC-001,2026-12-29 10:13:00,4625,Failed Login,admin,208.0.113.45,-,10,An account failed to log on. Bad password.,CONTEXT
+INC-001,2026-12-29 10:13:30,4624,Successful Login,admin,208.0.113.45,winlogon.exe,10,An account was successfully logged on via RDP.,CONTEXT
+INC-001,2026-12-29 10:13:32,4672,Special Privileges Assigned,admin,208.0.113.45,-,10,Special privileges assigned to new logon.,SUSPICIOUS
+INC-002,2026-12-29 10:15:30,4720,User Account Created,svc_backup,LOCAL,net.exe,-,A user account was created by admin.,SUSPICIOUS
+INC-002,2026-12-29 10:15:50,4732,Group Membership Changed,svc_backup,LOCAL,net.exe,-,Member added to security-enabled local group: Administrators.,SUSPICIOUS
+INC-002,2026-12-29 10:16:30,4688,Process Creation,svc_backup,LOCAL,powershell.exe -enc UwB0AGEAcgB0AC0AUAByAG8AYwBlAHMAcwA=,-,A new process has been created.,SUSPICIOUS

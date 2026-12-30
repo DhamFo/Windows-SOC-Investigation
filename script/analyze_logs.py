@@ -81,6 +81,19 @@ MITRE_MAPPINGS = {
     }
 }
 
+EVENT_NAMES = {
+    4624: "Successful Login",
+    4625: "Failed Login",
+    4634: "Logout",
+    4672: "Special Privileges Assigned",
+    4688: "Process Creation",
+    4720: "User Account Created",
+    4732: "Group Membership Changed",
+    4740: "Account Locked Out"
+}
+
+TIMELINE_CONTEXT = timedelta(minutes=10)
+
 def map_mitre_technique(evet_type):
 
     mapping = MITRE_MAPPINGS.get(evet_type)
@@ -280,7 +293,7 @@ def analyse_events(events):
 
     # Detect successful login after repeated failures
 
-    for account, successes in failed_logins.items():
+    for account, successes in successful_events.items():
 
         account_failures = [
             event 
@@ -292,7 +305,7 @@ def analyse_events(events):
         for success in successes:
 
             previous_failures = [
-                event for event in failures
+                event for event in account_failures
                 if timedelta(0) <= success["time"] - event["time"] <= CORRELATION_WINDOW
             ]
 
@@ -442,6 +455,134 @@ def create_incident(alerts):
 
     return incidents
 
+def generate_incident_timelines(events, incidents):
+
+    import os
+
+    os.makedirs("reports", exist_ok=True)
+
+    filename = "reports/sample_incident_timeline.csv"
+
+    fieldnames = [
+        "Incident ID",
+        "Timestamp",
+        "Event ID",
+        "Event Type",
+        "Account",
+        "Source IP",
+        "Process Name",
+        "Logon Type",
+        "Message",
+        "Classification"
+    ]
+
+    timeline_rows = []
+
+    for incident in incidents:
+
+        incident_id = incident["id"]
+
+        start_time = (
+            incident["first_seen"] - TIMELINE_CONTEXT
+        )
+
+        end_time = (
+            incident["last_seen"] + TIMELINE_CONTEXT
+        )
+
+        # collect accounts and IPs related to this incident
+
+
+        accounts = {
+            alert["account"].lower() for alert in incident["alerts"]
+            if alert["account"].lower()
+        }
+
+        ips = {
+            alert["ip"]
+            for alert in incident["alerts"]
+            if alert["ip"] and alert["ip"] not in {"-", "LOCAL"}
+        }
+
+        # Find related Windows events
+
+        related_events = []
+
+        for event in events:
+
+            if not start_time <= event["time"] <= end_time:
+                continue
+
+            account_match = (
+                event["account"].lower() in accounts
+                if event["account"]
+                else False
+            )
+
+            ip_match = (
+                event["ip"] in ips
+                if event["ip"]
+                else False
+            )
+
+            if account_match or ip_match:
+                related_events.append(event)
+
+        # Sort events chronologically
+
+        related_events.sort(key=lambda event: event["time"])
+
+        print(related_events)
+        for event in related_events:
+
+            # Check whether the event directly matches an alert
+
+            suspicious = any(
+                alert["time"] == event["time"] 
+                and(
+                    (
+                        alert["account"]
+                        and alert["account"].lower() == event["account"].lower()
+                    )
+                    or(
+                        alert["ip"] and alert["ip"] == event["ip"]
+                    )
+                )
+                for alert in incident["alerts"]
+            )
+
+            classification = (
+                "SUSPICIOUS" if suspicious else "CONTEXT"
+            )
+
+            timeline_rows.append({
+                "Incident ID": incident_id,
+                "Timestamp": event["time"].strftime("%Y-%m-%d %H:%M:%S"),
+                "Event ID": event["id"],
+                "Event Type": EVENT_NAMES.get(event["id"], "other"),
+                "Account": event["account"],
+                "Source IP": event["ip"],
+                "Process Name": event["process"],
+                "Logon Type": event["logon_type"],
+                "Message": event["message"],
+                "Classification": classification
+            })
+
+    timeline_rows.sort(key=lambda row: (row["Incident ID"], row["Timestamp"]))
+
+    with open(filename, "w", newline="", encoding="utf-8-sig") as file:
+        
+        writer = csv.DictWriter(file, fieldnames=fieldnames)
+
+        writer.writeheader()
+        writer.writerows(timeline_rows)
+
+    print("\n----- INCIDENT TIMELINE -----")
+
+    print(f"Total timeline events: {len(timeline_rows)}")
+
+    print(f"Timeline saved to: {filename}")
+
 def generate_report(incidents):
 
     import os
@@ -552,6 +693,7 @@ def main():
         print("No suspicious patterns detected.")
 
     incidents = create_incident(alerts)
+    generate_incident_timelines(events, incidents)
 
     print("\n----- INCIDENT INVESTIGATION -----")
 

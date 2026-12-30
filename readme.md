@@ -158,6 +158,74 @@ Implemented advanced detection logic to identify suspicious authentication patte
 
 These thresholds are initial detection rules and can be adjusted according to the environment.
 
+### Feature 5 – MITRE ATT&CK Mapping
+
+Integrated the MITRE ATT&CK framework into the Windows SOC Log Analyser to associate detected suspicious activities with known adversary techniques.
+
+**Implemented functionality:**
+- Maps brute-force attacks to MITRE ATT&CK techniques.
+- Identifies password spraying activity.
+- Maps suspicious successful logins to Valid Accounts.
+- Maps account creation and group membership changes.
+- Identifies encoded PowerShell execution.
+- Associates alerts with MITRE tactics, techniques and sub-techniques.
+- Includes technique IDs and sub-technique IDs in security alerts.
+- Marks unsupported mappings as Unmapped rather than making unsupported assumptions.
+
+**MITRE techniques covered:**
+
+| Detection | Technique ID |
+|---|---|
+| Brute Force | T1110.001 |
+| Distributed Brute Force | T1110.001 |
+| Password Spraying | T1110.003 |
+| Successful Login After Failures | T1078 |
+| Account Creation | T1136 |
+| Group Membership Change | T1098.007 |
+| Encoded PowerShell | T1059.001 |
+
+**MITRE information included:**
+- Tactic
+- Technique
+- Technique ID
+- Sub-technique
+- Sub-technique ID
+
+---
+
+### Feature 6 – Incident Timeline Generation
+
+Implemented automated incident timeline generation to help investigate suspicious Windows security activities chronologically.
+
+**Implemented functionality:**
+- Collects Windows security events related to detected incidents.
+- Correlates events using account names and source IP addresses.
+- Includes contextual events from 10 minutes before and after an incident.
+- Sorts collected events chronologically.
+- Classifies events as SUSPICIOUS or CONTEXT.
+- Associates timeline events with incident IDs.
+- Exports investigation timelines into CSV format.
+
+**Timeline CSV fields:**
+- Incident ID
+- Timestamp
+- Event ID
+- Event Type
+- Account
+- Source IP
+- Process Name
+- Logon Type
+- Message
+- Classification
+
+**Generated output:**
+
+`reports/sample_incident_timeline.csv`
+
+`reports/real_incident_timeline.csv` (when using the real dataset, if configured)
+
+These timelines help security analysts understand the sequence of events surrounding suspicious activities and support incident investigation.
+
 ## How to Run
 
 ### Requirements
