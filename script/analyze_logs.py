@@ -3,11 +3,25 @@ import csv
 from datetime import datetime, timedelta
 from collections import Counter, defaultdict
 
-INPUT_FILE = "data/real_security_event.csv"
+INPUT_FILE = "data/sample_security_events.csv"
 
 FAILED_LOGIN_THERSHOLD = 3
 DETECTION_WINDOW = timedelta(minutes=5)
 CORRELATION_WINDOW = timedelta(minutes=10)
+INCIDENT_GAP = timedelta(minutes=30)
+
+RISK_WEIGHTS = {
+    "brute_force": 20,
+    "distributed_brute_force": 25,
+    "password_spraying": 20,
+    "successful_login_after_failures": 35,
+    "special_privileges": 15,
+    "account_created": 20,
+    "group_membership_change": 25,
+    "account_lockout": 10,
+    "encoded_powershell": 30
+}
+
 
 def get_value(row, *keys):
     """Support different CSV column names."""
@@ -75,6 +89,18 @@ def load_events(filename):
 
     return sorted(events, key=lambda event: event["time"])
 
+def make_alert(event_type, severity, account, ip, timestamp, description):
+
+    return{
+        "types": event_type,
+        "severity": severity,
+        "account": account,
+        "ip": ip,
+        "time": timestamp,
+        "description": description
+    }
+
+
 def analyse_events(events):
 
     event_counts = Counter(event["id"] for event in events)
@@ -110,11 +136,11 @@ def analyse_events(events):
             ]
 
             if len(window_event) >= FAILED_LOGIN_THERSHOLD:
-                alerts.append(
-                    f"[HIGH] Possible brute-force activity:"
-                    f"{len(window_event)} failed logins "
-                    f"for account {account} from {ip}"
-                )
+                alerts.append(make_alert(
+                    "brute_force", "HIGH", account, ip, current["time"],
+                    f"{len(window_event)} failed logins against {account} from {ip}"
+                ))
+                
 
                 break
 
@@ -136,16 +162,15 @@ def analyse_events(events):
                 if timedelta(0) <= current["time"] - event["time"] <= DETECTION_WINDOW
             ]
 
-            attacking_ips = {
+            ips = {
                 event["ip"] for event in recent
             }
 
-            if len(attacking_ips) >= 3:
-                alerts.append(
-                    f"[HIGH] Distributed brute-force attack: "
-                    f"{len(attacking_ips)} IP addresses "
-                    f"targeting account {account}"
-                )
+            if len(ips) >= 3:
+                alerts.append(make_alert(
+                    "distributed_brute_force", "HIGH", account, "", current["time"],
+                    f"{len(ips)} IP addresses targeted {account}"
+                ))
                 break
 
     # Detect password spraying
@@ -168,11 +193,10 @@ def analyse_events(events):
             }
 
             if len(targeted_accounts) >= 5:
-                alerts.append(
-                    f"[HIGH] Possible password spraying: "
-                    f"IP {ip} attempted logins against "
-                    f"{len(targeted_accounts)} accounts"
-                )
+                alerts.append(make_alert(
+                    "password_spraying", "HIGH", "", ip, current["time"],
+                    f"One IP attempted logins against {len(targeted_accounts)} accounts"
+                ))
                 break
 
     # Detect successful login after repeated failures
@@ -194,51 +218,209 @@ def analyse_events(events):
             ]
 
             if len(previous_failures) >= FAILED_LOGIN_THERSHOLD:
-                alerts.append(
-                    f"[CRITICAL] Successful login after repeated "
-                    f"failures: account {account} logged in after"
-                    f"{len(previous_failures)} failed attempts"
-                )
+                alerts.append(make_alert(
+                    "successful_login_after_failures",
+                    "CRITICAL",
+                    account,
+                    success["ip"],
+                    success["time"],
+                    f"Successful login after {len(previous_failures)} failed attempts"
+                ))
                 break
+
+    event_rules = {
+        4672: (
+            "special_privileges", "MEDIUM",
+            "Special privileges assigned"
+        ),
+        4720: (
+            "account_created", "HIGH",
+            "New user account created"
+        ),
+        4732: (
+            "group_membership_change", "HIGH",
+            "User added to a security group"
+        ),
+        4740: (
+            "account_lockout", "HIGH",
+            "Account locked out"
+        )
+    }
 
     # Investigate account and privilege changes
 
     for event in events:
 
-        if event["id"] == 4720:
-            alerts.append(
-                f"[HIGH] New user account created: "
-                f"{event['account']}"
-            )
+        if event["id"] in event_rules:
+            event_type, severity, description = event_rules[event["id"]]
 
-        elif event["id"] == 4732:
-            alerts.append(
-                f"[HIGH] User added to a security group: "
-                f"{event['account']}"
-            )
-
-        elif event["id"] == 4672:
-            alerts.append(
-                f"[MEDIUM] Special privileges assigned: "
-                f"{event['account']}"
-            )
-
-        elif event["id"] == 4740:
-            alerts.append(
-                f"[HIGH] Account locked out: "
-                f"{event['account']}"
-            )
+            alerts.append(make_alert(
+                event_type, severity, event["account"].lower(), event["ip"], event["time"], description
+            ))
 
         elif event["id"] == 4688:
-            process = event["process"].lower()
 
-            if "powershell" in process and (
-                "-enc" in process or "-encodedcommand" in process
+            process = event["process"].lower()
+            command = event["command_line"].lower()
+
+            combined = process + " " + command
+
+            if "powershell" in combined and (
+                "-enc" in combined or "-encodedcommand" in combined
             ):
-                alerts.append(
-                    "[HIGH] PowerShell process with encoded command detected"
+                alerts.append(make_alert(
+                    "encoded_powershell", "HIGH", event["account"].lower(), event["ip"], event["time"], "PowerShell encoded command detected"
+                ))
+
+    return event_counts, alerts
+
+
+def calculate_risk(alerts):
+
+    # Count each detection type only once to reduce double counting
+    unique_type = {event["types"] for event in alerts}
+
+    score = sum(
+        RISK_WEIGHTS.get(event_type, 0) for event_type in unique_type
+    )
+
+    return min(score, 100)
+
+def get_severity(score):
+
+    if score >= 75:
+        return "CRITICAL"
+    elif score >= 50:
+        return "HIGH"
+    elif score >= 25:
+        return "MEDIUM"
+    else:
+        return "LOW" 
+
+def create_incident(alerts):
+
+    if not alerts:
+        return []
+
+    # Group alerts by affected account or source IP.
+    # Keep groups separate if their alerts are more than
+    # 30 minutes apart.
+
+    groups = []
+
+    sorted_alerts = sorted(alerts, key=lambda alert: alert["time"])
+
+    for alert in sorted_alerts:
+
+        identity = (
+            ("account", alert["account"])
+            if alert["account"]
+            else ("ip", alert["ip"])
+        )
+
+        matching_group = None
+
+        for group in reversed(groups):
+
+            if group["identity"] != identity:
+                continue
+        
+            last_time = group["alerts"][-1]["time"]
+
+            if timedelta(0) <= alert["time"] - last_time <= INCIDENT_GAP:
+                matching_group = group
+                break
+
+        if matching_group:
+            matching_group["alerts"].append(alert)
+
+        else:
+            groups.append({
+                "identity":identity,
+                "alerts": [alert]
+            })
+
+    incidents = []
+
+    for number, group in enumerate(groups, start=1):
+        related_alerts = group["alerts"]
+        score = calculate_risk(related_alerts)
+
+        account = next(
+            (a["account"] for a in related_alerts if a["account"]),
+            "Unknown"
+        )
+
+        incidents.append({
+            "id": f"INC-{number:03d}",
+            "account": account,
+            "alerts": related_alerts,
+            "score": score,
+            "severity":get_severity(score),
+            "first_seen": related_alerts[0]["time"],
+            "last_seen": related_alerts[-1]["time"]
+        })
+
+    return incidents
+
+def generate_report(incidents):
+
+    import os
+
+    os.makedirs("reports", exist_ok=True)
+
+    if "sample" in INPUT_FILE.lower():
+        filename = "reports/sample_incident_report.md"
+    elif  "real" in INPUT_FILE.lower():
+        filename = "reports/real_incident_report.md"
+
+    with open(filename, "w", encoding="utf-8") as file:
+
+        file.write("# Windows SOC Incident Investigation\n\n")
+        file.write(f"Total incidents: {len(incidents)}\n\n")
+
+        for incident in incidents:
+            file.write("---\n\n")
+            file.write(f"- Account: {incident['account']}\n")
+            file.write(f"- Risk score: {incident['score']}/100\n")
+            file.write(f"- Severity: {incident['severity']}\n")
+            file.write(f"- First seen: {incident['first_seen']}\n")
+            file.write(f"- Last seen: {incident['last_seen']}\n")
+            file.write(f"- Related alerts: {len(incident['alerts'])}\n\n")
+
+            file.write("### Investigation timeline\n\n")
+
+            for alert in incident["alerts"]:
+                file.write(
+                    f"- **{alert["time"]}** -"
+                    f"{alert["description"]} "
+                    f"{alert["severity"]}\n"
                 )
-    return event_counts, list(dict.fromkeys(alerts))
+
+            file.write("\n### Investigation conclusion\n\n")
+
+            if incident["severity"] == "CRITICAL":
+                conclusion = (
+                    "Critical suspicious activity. "
+                    "Immediate manual investigation recommended."
+                )
+            elif incident["severity"] == "HIGH":
+                conclusion = (
+                    "High-risk activity. Further investigation recommended."
+                )
+            elif incident["severity"] == "MEDIUM":
+                conclusion = (
+                    "Suspicious activity requires review."
+                )
+            else:
+                conclusion = (
+                    "Low-risk activity. Continue monitoring."
+                )
+
+            file.write(conclusion + "\n\n")
+
+    print(f"\nIncident report saved to: {filename}")
+
 
 def main():
 
@@ -274,10 +456,38 @@ def main():
 
     if alerts:
         for number, alert in enumerate(alerts, start=1):
-            print(f"{number}. {alert}")
+            print(
+                f"{number}. [{alert["severity"]}]"
+                f"{alert["description"]}"
+            )
 
     else:
         print("No suspicious patterns detected.")
+
+    incidents = create_incident(alerts)
+
+    print("\n----- INCIDENT INVESTIGATION -----")
+
+    if incidents:
+
+        for incident in incidents:
+
+            print(f"\nIncident ID: {incident['id']}")
+            print(f"Account: {incident['account']}")
+            print(
+                f"Risk Score: {incident['score']}/100"
+            )
+            print(f"Severity: {incident['severity']}")
+            print(
+                f"Related Alerts: {len(incident['alerts'])}"
+            )
+            print(f"First Seen: {incident['first_seen']}")
+            print(f"Last Seen: {incident['last_seen']}")
+
+    else:
+        print("No incidents generated.")
+
+    generate_report(incidents)
 
     print("\n===== INVESTIGATION COMPLETE =====")
 

@@ -4,8 +4,7 @@ data/*.evtx
 data/*.json
 
 # Real investigation reports
-reports/*
-!reports/.gitkeep
+reports/real_*
 
 # Python generated files
 __pycache__/
