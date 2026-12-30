@@ -22,6 +22,79 @@ RISK_WEIGHTS = {
     "encoded_powershell": 30
 }
 
+MITRE_MAPPINGS = {
+
+    "brute_force": {
+        "tactic": "Credential Access",
+        "technique": "Brute Force",
+        "technique_id": "T1110",
+        "sub_technique": "Password Guessing",
+        "sub_technique_id": "T1110.001"
+    },
+
+    "distributed_brute_force": {
+        "tactic": "Credential Access",
+        "technique": "Brute Force",
+        "technique_id": "T1110",
+        "sub_technique": "Password Guessing",
+        "sub_technique_id": "T1110.001"
+    },
+
+    "password_spraying": {
+        "tactic": "Credential Access",
+        "technique": "Brute Force",
+        "technique_id": "T1110",
+        "sub_technique": "Password Spraying",
+        "sub_technique_id": "T1110.003"
+    },
+
+    "successful_login_after_failures": {
+        "tactic": "Initial Access",
+        "technique": "Valid Accounts",
+        "technique_id": "T1078",
+        "sub_technique": "Not specified",
+        "sub_technique_id": "N/A"
+    },
+
+    "account_created": {
+        "tactic": "Persistence",
+        "technique": "Create Account",
+        "technique_id": "T1136",
+        "sub_technique": "Not specified",
+        "sub_technique_id": "N/A"
+    },
+
+    "group_membership_change": {
+        "tactic": "Persistence, Privilege Escalation",
+        "technique": "Account Manipulation",
+        "technique_id": "T1098",
+        "sub_technique": "Additional Local or Domain Groups",
+        "sub_technique_id": "T1098.007"
+    },
+
+    "encoded_powershell": {
+        "tactic": "Execution",
+        "technique": "Command and Scripting Interpreter",
+        "technique_id": "T1059",
+        "sub_technique": "PowerShell",
+        "sub_technique_id": "T1059.001"
+    }
+}
+
+def map_mitre_technique(evet_type):
+
+    mapping = MITRE_MAPPINGS.get(evet_type)
+
+    if not mapping:
+        return {
+            "tactic":"Unmapped",
+            "technique":"Not Mapped",
+            "technique_id": "N/A",
+            "sub_technique": "N/A",
+            "sub_technique_id": "N/A"
+        }
+
+    return mapping
 
 def get_value(row, *keys):
     """Support different CSV column names."""
@@ -91,13 +164,19 @@ def load_events(filename):
 
 def make_alert(event_type, severity, account, ip, timestamp, description):
 
+    mitre = map_mitre_technique(event_type)
     return{
         "types": event_type,
         "severity": severity,
         "account": account,
         "ip": ip,
         "time": timestamp,
-        "description": description
+        "description": description,
+        "mitre_tactic": mitre["tactic"],
+        "mitre_technique": mitre["technique"],
+        "mitre_technique_id": mitre["technique_id"],
+        "mitre_sub_technique": mitre["sub_technique"],
+        "mitre_sub_technique_id": mitre["sub_technique_id"]
     }
 
 
@@ -395,6 +474,14 @@ def generate_report(incidents):
                     f"- **{alert["time"]}** -"
                     f"{alert["description"]} "
                     f"{alert["severity"]}\n"
+                )
+
+                file.write(
+                    f"  - MITRE Tactic: {alert['mitre_tactic']}\n"
+                    f"  - MITRE Technique: {alert['mitre_technique']}\n"
+                    f"  - Technique ID: {alert['mitre_technique_id']}\n"
+                    f"  - Sub-technique: {alert['mitre_sub_technique']}\n"
+                    f"  - Sub-technique ID: {alert['mitre_sub_technique_id']}\n\n"
                 )
 
             file.write("\n### Investigation conclusion\n\n")
