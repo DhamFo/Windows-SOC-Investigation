@@ -3,7 +3,7 @@ import csv
 from datetime import datetime, timedelta
 from collections import Counter, defaultdict
 
-INPUT_FILE = "data/sample_security_events.csv"
+INPUT_FILE = "data/real_security_event.csv"
 
 FAILED_LOGIN_THERSHOLD = 3
 DETECTION_WINDOW = timedelta(minutes=5)
@@ -11,12 +11,12 @@ CORRELATION_WINDOW = timedelta(minutes=10)
 
 def get_value(row, *keys):
     """Support different CSV column names."""
-    #print(keys)
+    
     for key in keys:
         value = row.get(key)
-        #print(value)
+        
         if value is not None and value.strip():
-            #print(value.strip())
+            
             return value.strip()
         
     return ""
@@ -47,13 +47,12 @@ def load_events(filename):
     with open(filename, "r", newline="", encoding="utf-8-sig") as file:
         reader = csv.DictReader(file)
 
-        #print("Id \n")
         for row in reader:
             event_id = get_value(row, "EventID", "EventId")
-            #print(event_id)
+            
             try:
                 event_id = int(event_id)
-                #print(event_id)
+                
             except ValueError:
                 continue
 
@@ -70,7 +69,8 @@ def load_events(filename):
                 "process":get_value(row, "ProcessName"),
                 "message":get_value(row, "Message"),
                 "logon_type":get_value(row, "LogonType"),
-                "workstation": get_value(row, "WorkStation", "WorkstationName")
+                "workstation": get_value(row, "WorkStation", "WorkstationName"), 
+                "command_line": get_value(row, "CommandLine")
             })
 
     return sorted(events, key=lambda event: event["time"])
@@ -100,8 +100,7 @@ def analyse_events(events):
             successful_events[key].append(event)
 
     # Detect repeated failed logins
-    for key, failures in failed_logins.items():
-        account, ip = key
+    for (account, ip), failures in failed_logins.items():
 
         for current in failures:
 
@@ -119,12 +118,75 @@ def analyse_events(events):
 
                 break
 
+    #Detect distributed brute-force attacks
+
+    account_activity = defaultdict(list)
+
+    for (account, ip), failures in failed_logins.items():
+        account_activity[account].extend(failures)
+
+    for account, failures in account_activity.items():
+
+        failures.sort(key=lambda event: event["time"])
+
+        for current in failures:
+
+            recent = [
+                event for event in failures
+                if timedelta(0) <= current["time"] - event["time"] <= DETECTION_WINDOW
+            ]
+
+            attacking_ips = {
+                event["ip"] for event in recent
+            }
+
+            if len(attacking_ips) >= 3:
+                alerts.append(
+                    f"[HIGH] Distributed brute-force attack: "
+                    f"{len(attacking_ips)} IP addresses "
+                    f"targeting account {account}"
+                )
+                break
+
+    # Detect password spraying
+
+    ip_activity = defaultdict(list)
+
+    for (account, ip), failures in failed_logins.items():
+
+        failures.sort(key=lambda event: event["time"])
+
+        for current in failures:
+
+            recent = [
+                event for event in failures
+                if timedelta(0) <= current["time"] - event["time"] <= DETECTION_WINDOW
+            ]
+
+            targeted_accounts = {
+                event["account"].lower() for event in recent
+            }
+
+            if len(targeted_accounts) >= 5:
+                alerts.append(
+                    f"[HIGH] Possible password spraying: "
+                    f"IP {ip} attempted logins against "
+                    f"{len(targeted_accounts)} accounts"
+                )
+                break
+
     # Detect successful login after repeated failures
 
-    for key, failures in failed_logins.items():
-        account, ip = key
+    for account, successes in failed_logins.items():
 
-        for success in successful_events.get(key, []):
+        account_failures = [
+            event 
+            for (failed_account, ip), failures in failed_logins.items()
+            if failed_account == account
+            for event in failures
+        ]
+
+        for success in successes:
 
             previous_failures = [
                 event for event in failures
@@ -134,7 +196,8 @@ def analyse_events(events):
             if len(previous_failures) >= FAILED_LOGIN_THERSHOLD:
                 alerts.append(
                     f"[CRITICAL] Successful login after repeated "
-                    f"failures: account {account}, source {ip}"
+                    f"failures: account {account} logged in after"
+                    f"{len(previous_failures)} failed attempts"
                 )
                 break
 
@@ -175,7 +238,7 @@ def analyse_events(events):
                 alerts.append(
                     "[HIGH] PowerShell process with encoded command detected"
                 )
-    return event_counts, alerts
+    return event_counts, list(dict.fromkeys(alerts))
 
 def main():
 

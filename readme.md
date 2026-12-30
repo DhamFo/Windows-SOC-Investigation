@@ -2,14 +2,16 @@
 
 A hands-on cybersecurity project focused on collecting, analysing and investigating Windows Security Event Logs using PowerShell and Python.
 
-The objective is to develop practical SOC Analyst skills by identifying suspicious login activity, investigating account-related events and detecting potentially malicious behaviour.
+The objective is to develop practical SOC Analyst skills by identifying suspicious login activity, correlating security events, investigating account-related activities and detecting potentially malicious behaviour.
 
 ## Project Objectives
 
 - Collect Windows Security Event Logs from a local Windows system.
 - Analyse authentication and account activity.
 - Detect repeated failed login attempts.
-- Identify successful logins following repeated failures.
+- Identify distributed brute-force attacks.
+- Detect password spraying attempts.
+- Correlate failed and successful login events.
 - Investigate privileged account activity.
 - Detect suspicious account creation and group membership changes.
 - Identify potentially suspicious PowerShell process execution.
@@ -45,6 +47,7 @@ windows-soc-investigation/
 - Python 3
 - CSV
 - Windows Event Viewer
+- Windows Security Auditing
 - Git and GitHub
 
 ## Features Implemented
@@ -61,9 +64,24 @@ Currently collected Event IDs:
 | 4625 | Failed Logon |
 | 4634 | Logoff |
 | 4672 | Special Privileges Assigned |
+| 4688 | Process Creation |
+| 4720 | User Account Created |
+| 4732 | User Added to Security Group |
 | 4740 | Account Locked Out |
 
 The collection script supports configurable collection periods using the `-Days` parameter.
+
+Collected information includes:
+- Timestamp
+- Event ID
+- Event type
+- Account name
+- Source IP address
+- Workstation name
+- Logon type
+- Subject username
+- Process name
+- Command-line information (when Windows auditing is configured to capture it)
 
 ### 2. Synthetic Security Event Generation
 
@@ -96,15 +114,49 @@ Implemented detection capabilities:
 - Account lockout detection.
 - Encoded PowerShell command detection.
 
-Detection configuration:
+### 4. Advanced Detection and Correlation
+
+Implemented advanced detection logic to identify suspicious authentication patterns and correlate multiple security events.
+
+**Detection capabilities:**
+
+**A. Brute-Force Detection**
+- Identifies repeated failed login attempts against an account from the same IP address.
+- Detects attempts exceeding the configured threshold within a time window.
+
+**B. Distributed Brute-Force Detection**
+- Identifies multiple IP addresses targeting the same account.
+- Detects suspicious authentication activity originating from different sources.
+
+**C. Password Spraying Detection**
+- Identifies a single IP address attempting authentication against multiple accounts.
+- Detects potential password spraying behaviour.
+
+**D. Successful Login Correlation**
+- Correlates failed login attempts with subsequent successful login events.
+- Generates a critical alert when a successful login follows repeated failures.
+
+**E. Account and Privilege Monitoring**
+- Detects new user account creation.
+- Detects security group membership changes.
+- Identifies special privilege assignments.
+- Detects account lockout events.
+
+**F. Suspicious Process Execution**
+- Investigates Windows process creation events.
+- Identifies PowerShell executions containing encoded command indicators when command-line auditing is available.
+
+### Detection Configuration
 
 | Setting | Value |
 |---|---|
 | Failed login threshold | 3 attempts |
 | Detection window | 5 minutes |
 | Correlation window | 10 minutes |
+| Distributed brute-force threshold | 3 IP addresses |
+| Password spraying threshold | 5 accounts |
 
-The analyser supports both synthetic and locally collected Windows CSV formats.
+These thresholds are initial detection rules and can be adjusted according to the environment.
 
 ## How to Run
 
@@ -113,7 +165,8 @@ The analyser supports both synthetic and locally collected Windows CSV formats.
 - Windows 10/11
 - Python 3 installed
 - PowerShell
-- Access to Windows Security Event Logs
+- Administrator access for collecting Security Event Logs
+- Appropriate Windows audit policies enabled
 
 ### Step 1: Clone the repository
 
@@ -134,9 +187,23 @@ python script/generate_logs.py
 python script/analyze_logs.py
 ```
 
-### Step 4: Collect real Windows Security Events
+### Step 4: Configure Windows Security Auditing
 
 Open PowerShell as Administrator.
+
+Enable process creation auditing:
+
+```powershell
+auditpol /set /subcategory:"Process Creation" /success:enable
+```
+
+To capture process command-line information, enable:
+
+`Computer Configuration → Administrative Templates → System → Audit Process Creation → Include command line in process creation events`
+
+### Step 5: Collect real Windows Security Events
+
+Open PowerShell as Administrator from the project directory.
 
 ```powershell
 .\powershell\investigate.ps1
@@ -148,7 +215,7 @@ To collect events from the last 30 days:
 .\powershell\investigate.ps1 -Days 30
 ```
 
-### Step 5: Analyse locally collected Windows events
+### Step 6: Analyse locally collected Windows events
 
 ```bash
 python script/analyze_logs.py data/real_security_event.csv
@@ -172,21 +239,28 @@ To protect personal and system information:
 - [x] Windows Security Event Collection using PowerShell
 - [x] Synthetic Security Event Generation
 - [x] Python Security Log Analysis
+- [x] Event ID Counting and Statistics
 - [x] Repeated Failed Login Detection
 - [x] Successful Login Correlation
 - [x] Account and Privilege Activity Detection
 - [x] Synthetic and Real CSV Compatibility
+- [x] Advanced Brute-Force Detection
+- [x] Distributed Brute-Force Detection
+- [x] Password Spraying Detection
+- [x] Advanced Authentication Correlation
+- [x] Suspicious Process Execution Detection
 
 ## Future Improvements
 
-- [ ] Advanced brute-force detection
-- [ ] Detection of multiple attacking IP addresses
-- [ ] Advanced event correlation
 - [ ] Windows incident timeline generation
 - [ ] Automated incident report generation
+- [ ] Risk scoring and alert prioritisation
 - [ ] Security dashboard
 - [ ] MITRE ATT&CK mapping
+- [ ] Improved detection accuracy and false-positive reduction
 
 ## Disclaimer
 
 This project is developed for educational and cybersecurity learning purposes. Detection alerts indicate potentially suspicious activity and require further investigation before confirming an incident.
+
+Real Windows Security Event Logs are used only for local investigation. Synthetic datasets are used for public demonstrations.
