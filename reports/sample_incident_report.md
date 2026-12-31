@@ -1,4 +1,6 @@
-# Windows SOC Incident Investigation
+# Windows SOC Automated Incident Report
+
+Generated: 2026-12-31 18:11:07
 
 Total incidents: 2
 
@@ -11,7 +13,7 @@ Total incidents: 2
 - Last seen: 2026-12-29 10:13:32
 - Related alerts: 2
 
-### Investigation timeline
+### Detected Activities
 
 - **2026-12-29 10:12:30** -3 failed logins against admin from 208.0.113.45 HIGH
   - MITRE Tactic: Credential Access
@@ -28,9 +30,10 @@ Total incidents: 2
   - Sub-technique ID: N/A
 
 
-### Investigation conclusion
+### Recommendations 
 
-Suspicious activity requires review.
+- Review the detected security activity.
+- Monitor the affected account.
 
 ---
 
@@ -41,7 +44,7 @@ Suspicious activity requires review.
 - Last seen: 2026-12-29 10:16:30
 - Related alerts: 3
 
-### Investigation timeline
+### Detected Activities
 
 - **2026-12-29 10:15:30** -New user account created HIGH
   - MITRE Tactic: Persistence
@@ -65,7 +68,9 @@ Suspicious activity requires review.
   - Sub-technique ID: T1059.001
 
 
-### Investigation conclusion
+### Recommendations 
 
-Critical suspicious activity. Immediate manual investigation recommended.
+- Immediately investigate the incident.
+- Review affected account activity.
+- Consider isolating affected systems.
 

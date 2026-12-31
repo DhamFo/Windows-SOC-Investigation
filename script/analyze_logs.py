@@ -293,7 +293,7 @@ def analyse_events(events):
 
     # Detect successful login after repeated failures
 
-    for account, successes in successful_events.items():
+    for (account, success_ip), successes in successful_events.items():
 
         account_failures = [
             event 
@@ -606,14 +606,14 @@ def generate_report(incidents, input_filename):
 
         alerts = []
 
-        for alert in incident["alert"]:
+        for alert in incident["alerts"]:
 
             alerts.append({
                 "types": alert["types"],
                 "severity": alert["severity"],
                 "account": alert["account"],
                 "ip": alert["ip"],
-                "time": alert["timestamp"].strftime("%Y-%m-%d %H:%M:%S"),
+                "time": alert["time"].strftime("%Y-%m-%d %H:%M:%S"),
                 "description": alert["description"],
                 "mitre_tactic": alert["mitre_tactic"],
                 "mitre_technique": alert["mitre_technique"],
@@ -639,7 +639,7 @@ def generate_report(incidents, input_filename):
     with open(data_file, "w", encoding="utf-8") as file:
 
             file.write("window.INCIDENT_DATA = "
-                + json.dump({
+                + json.dumps({
                     "generated_at": generated_at,
                     "total_incidents":len(report_data),
                     "incidents":report_data
@@ -770,7 +770,7 @@ def generate_report(incidents, input_filename):
         <p>Windows SOC Automated Reporting System</p>
     </footer>
 
-    <script src="{report_type}"></script>
+    <script src="{report_type}_incident_data.js"></script>
     <script src="../web/report.js"><script>
 </body>
 """

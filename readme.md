@@ -226,6 +226,76 @@ Implemented automated incident timeline generation to help investigate suspiciou
 
 These timelines help security analysts understand the sequence of events surrounding suspicious activities and support incident investigation.
 
+## Feature 5 – Automated Incident Reporting
+
+Implemented an automated incident reporting system that generates structured security incident reports from detected Windows security events.
+
+### Key Features
+
+- **Automated Report Generation:** Automatically generates incident reports after security analysis.
+- **Executive Summary:** Displays the total number of detected incidents.
+- **Risk Assessment:** Includes incident risk scores and severity classifications (Critical, High, Medium and Low).
+- **Incident Details:** Displays incident IDs, affected accounts, first seen, last seen and related alerts.
+- **MITRE ATT&CK Integration:** Includes mapped tactics, techniques, technique IDs and sub-techniques.
+- **Investigation Recommendations:** Provides recommendations based on incident severity.
+- **HTML Reporting:** Generates browser-based interactive incident reports.
+- **Separate Frontend Files:** Uses separate HTML, CSS and JavaScript files for report presentation.
+- **Sample and Real Reports:** Supports automated report generation for both sample and real Windows security event datasets.
+
+### Generated Reports
+
+Reports are automatically saved in the `reports/` directory.
+
+| File | Description |
+|---|---|
+| `sample_incident_report.md` | Sample Markdown incident report |
+| `real_incident_report.md` | Real-data Markdown incident report |
+| `sample_incident_report.html` | Sample HTML incident report |
+| `real_incident_report.html` | Real-data HTML incident report |
+| `sample_incident_data.js` | Sample incident data for frontend |
+| `real_incident_data.js` | Real incident data for frontend |
+
+### Frontend Structure
+
+```text
+web/
+├── style.css
+└── report.js
+```
+
+- `style.css` – Provides dark-themed styling and responsive report layout.
+- `report.js` – Dynamically displays incident information, severity statistics, MITRE ATT&CK mappings and recommendations.
+
+### How to Run
+
+**Analyse sample security events:**
+
+```bash
+python script/analyze_logs.py data/sample_security_events.csv
+```
+
+**Analyse real Windows security events:**
+
+```bash
+python script/analyze_logs.py data/real_security_events.csv
+```
+
+Open the generated HTML report in a web browser to view the incident details.
+
+### Technologies Used
+
+- Python
+- HTML5
+- CSS3
+- JavaScript
+- CSV
+- JSON
+- MITRE ATT&CK Framework
+
+### Outcome
+
+Successfully implemented automated security incident reporting with Markdown and HTML report generation, severity-based risk summaries, MITRE ATT&CK mapping and investigation recommendations.
+
 ## How to Run
 
 ### Requirements
