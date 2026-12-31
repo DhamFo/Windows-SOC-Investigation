@@ -586,20 +586,75 @@ def generate_incident_timelines(events, incidents):
 def generate_report(incidents):
 
     import os
-
+    import json
     os.makedirs("reports", exist_ok=True)
 
-    if "sample" in INPUT_FILE.lower():
-        filename = "reports/sample_incident_report.md"
-    elif  "real" in INPUT_FILE.lower():
-        filename = "reports/real_incident_report.md"
+    report_type = (
+        "real" if "real" in os.path.basename(INPUT_FILE).lower()
+        else "sample"
+    )
 
-    with open(filename, "w", encoding="utf-8") as file:
+    markdown_file = f"reports/{report_type}_incident_report.md"
+    html_file = f"reports/{report_type}_incident_report.html"
+    data_file = f"reports/{report_type}_incident_data.js"
 
-        file.write("# Windows SOC Incident Investigation\n\n")
+    generated_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+    report_data = []
+
+    for incident in incidents:
+
+        alerts = []
+
+        for alert in incident["alert"]:
+
+            alerts.append({
+                "types": alert["types"],
+                "severity": alert["severity"],
+                "account": alert["account"],
+                "ip": alert["ip"],
+                "time": alert["timestamp"].strftime("%Y-%m-%d %H:%M:%S"),
+                "description": alert["description"],
+                "mitre_tactic": alert["mitre_tactic"],
+                "mitre_technique": alert["mitre_technique"],
+                "mitre_technique_id": alert["mitre_technique_id"],
+                "mitre_sub_technique": alert["mitre_sub_technique"],
+                "mitre_sub_technique_id": alert["mitre_sub_technique_id"]
+            })
+
+        report_data.append({
+            "id": incident["id"],
+            "account": incident["account"],
+            "score": incident["score"],
+            "severity": incident["severity"],
+            "first_seen": incident["first_seen"].strftime(
+                "%Y-%m-%d %H:%M:%S"
+            ),
+            "last_seen": incident["last_seen"].strftime(
+                "%Y-%m-%d %H:%M:%S"
+            ),
+            "alerts": alerts
+        })
+
+    with open(data_file, "w", encoding="utf-8") as file:
+
+            file.write("window.INCIDENT_DATA = "
+                + json.dump({
+                    "generated_at": generated_at,
+                    "total_incidents":len(report_data),
+                    "incidents":report_data
+                }, indent=4)
+                + ";"
+            )
+
+    with open(markdown_file, "w", encoding="utf-8") as file:
+
+        file.write("# Windows SOC Automated Incident Report\n\n")
+        file.write(f"Generated: {generated_at}\n\n")
         file.write(f"Total incidents: {len(incidents)}\n\n")
 
         for incident in incidents:
+
             file.write("---\n\n")
             file.write(f"- Account: {incident['account']}\n")
             file.write(f"- Risk score: {incident['score']}/100\n")
@@ -608,7 +663,7 @@ def generate_report(incidents):
             file.write(f"- Last seen: {incident['last_seen']}\n")
             file.write(f"- Related alerts: {len(incident['alerts'])}\n\n")
 
-            file.write("### Investigation timeline\n\n")
+            file.write("### Detected Activities\n\n")
 
             for alert in incident["alerts"]:
                 file.write(
@@ -625,27 +680,37 @@ def generate_report(incidents):
                     f"  - Sub-technique ID: {alert['mitre_sub_technique_id']}\n\n"
                 )
 
-            file.write("\n### Investigation conclusion\n\n")
+            file.write("\n### Recommendations \n\n")
 
             if incident["severity"] == "CRITICAL":
-                conclusion = (
-                    "Critical suspicious activity. "
-                    "Immediate manual investigation recommended."
-                )
-            elif incident["severity"] == "HIGH":
-                conclusion = (
-                    "High-risk activity. Further investigation recommended."
-                )
-            elif incident["severity"] == "MEDIUM":
-                conclusion = (
-                    "Suspicious activity requires review."
-                )
-            else:
-                conclusion = (
-                    "Low-risk activity. Continue monitoring."
+
+                file.write(
+                    "- Immediately investigate the incident.\n"
+                    "- Review affected account activity.\n"
+                    "- Consider isolating affected systems.\n"
                 )
 
-            file.write(conclusion + "\n\n")
+            elif incident["severity"] == "HIGH":
+
+                file.write(
+                    "- Investigate suspicious authentication activity.\n"
+                    "- Review account and privilege changes.\n"
+                    "- Verify whether the activity was authorized.\n"
+                )
+
+            elif incident["severity"] == "MEDIUM":
+
+                file.write(
+                    "- Review the detected security activity.\n"
+                    "- Monitor the affected account.\n"
+                )
+
+            else:
+                file.write(
+                    "- Continue monitoring the affected account.\n"
+                )
+
+            file.write("\n")
 
     print(f"\nIncident report saved to: {filename}")
 
