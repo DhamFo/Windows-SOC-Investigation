@@ -583,14 +583,14 @@ def generate_incident_timelines(events, incidents):
 
     print(f"Timeline saved to: {filename}")
 
-def generate_report(incidents):
+def generate_report(incidents, input_filename):
 
     import os
     import json
     os.makedirs("reports", exist_ok=True)
 
     report_type = (
-        "real" if "real" in os.path.basename(INPUT_FILE).lower()
+        "real" if "real" in os.path.basename(input_filename).lower()
         else "sample"
     )
 
@@ -850,7 +850,7 @@ def main():
     else:
         print("No incidents generated.")
 
-    generate_report(incidents)
+    generate_report(incidents, filename)
 
     print("\n===== INVESTIGATION COMPLETE =====")
 

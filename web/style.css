@@ -1,0 +1,167 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    line-height: 1.6;
+}
+
+header{
+    background: #1e293b;
+    padding: 30px;
+    text-align: center;
+    border-bottom: 2px solid #334155;
+}
+
+header h1 {
+    color: #38bdf8;
+    margin-bottom: 8px;
+}
+
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+section {
+    margin-bottom: 35px;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #38bdf8;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.stat-card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+}
+
+.stat-card h3 {
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.stat-card p {
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.critical {
+    border-left: 4px solid #ef4444;
+}
+
+.high {
+    border-left: 4px solid #f97316;
+}
+
+.medium {
+    border-left: 4px solid #eab308;
+}
+
+.low {
+    border-left: 4px solid #22c55e;
+}
+
+.incident-card {
+    background: #1e293b;
+    padding: 22px;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.incident-header {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.severity {
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.severity.CRITICAL {
+    background: #7f1d1d;
+    color: #fecaca;
+}
+
+.severity.HIGH {
+    background: #7c2d12;
+    color: #fed7aa;
+}
+
+.severity.MEDIUM {
+    background: #713f12;
+    color: #fef08a;
+}
+
+.severity.LOW {
+    background: #14532d;
+    color: #bbf7d0;
+}
+
+.incident-card h3 {
+    color: #38bdf8;
+    margin: 15px 0 10px;
+}
+
+.incident-card ul {
+    padding-left: 22px;
+}
+
+.incident-card li {
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.incident-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.incident-info div {
+    background: #0f172a;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #94a3b8;
+    border-top: 1px solid #334155;
+}
+
+@media (max-width: 600px) {
+    main {
+        width: 94%;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+}
