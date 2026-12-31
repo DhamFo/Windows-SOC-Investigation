@@ -712,7 +712,76 @@ def generate_report(incidents):
 
             file.write("\n")
 
-    print(f"\nIncident report saved to: {filename}")
+    html_content = f""""<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows SOC Incident Report</title>
+    <link rel="stylesheet" href="../web/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Windows SOC Incident Report</h1>
+        <p>Automated Security Incident Analysis</p>
+    </header>
+
+    <main>
+        <section class="summary">
+            <h2>Executive Summary</h2>
+            <p id="generated-time"></p>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Total Incidents</h3>
+                    <p id="total-incidents">0</p>
+                </div>
+
+                <div class="stat-card critical">
+                    <h3>Critical</h3>
+                    <p id="critical-count">0</p>
+                </div>
+
+                <div class="stat-card high">
+                    <h3>High</h3>
+                    <p id="high-count">0</p>
+                </div>
+
+                <div class="stat-card medium">
+                    <h3>Medium</h3>
+                    <p id="medium-count">0</p>
+                </div>
+
+                <div class="stat-card low">
+                    <h3>Low</h3>
+                    <p id="low-count">0</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Incident Details</h2>
+            <div id="incident-container"></div>
+        </section>
+    <main>
+
+    <footer>
+        <p>Windows SOC Automated Reporting System</p>
+    </footer>
+
+    <script src="{report_type}"></script>
+    <script src="../web/report.js"><script>
+</body>
+"""
+
+    with open(html_file, "w", encoding="utf-8") as file:
+        file.write(html_content)
+
+    print("\n----- AUTOMATED REPORTING -----")
+    print(f"Markdown report: {markdown_file}")
+    print(f"HTML report: {html_file}")
+    print(f"JavaScript data: {data_file}")
 
 
 def main():
