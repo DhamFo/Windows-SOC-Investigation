@@ -7,6 +7,8 @@ data/*.json
 reports/real_*.md
 reports/real_*.html
 reports/real_*.js
+reports/real_*.csv
+
 
 
 # Python generated files
