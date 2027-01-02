@@ -1,1 +1,2 @@
 ﻿Timestamp,Event ID,User,Process ID,Process GUID,Process,Command Line,Parent Process,Parent Command Line,Detection,Severity,Description
+2026-12-29 09:20:05,1,DESKTOP-SOC01\alice,5200,{00904b69-0731-4577-a718-021c6d823b99},C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe,"powershell.exe -NoProfile -Command ""Get-Date""",C:\Program Files\Microsoft Office\WINWORD.EXE,WINWORD.EXE document.docx,Suspicious Office Child Process,HIGH,winword.exe launched powershell.exe.

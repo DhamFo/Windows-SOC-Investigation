@@ -2,8 +2,8 @@ import csv
 import os
 from collections import Counter
 
-INPUT_FILE = "data/real_sysmon_events.csv"
-OUTPUT_FILE = "reports/real_sysmon_detection_alerts.csv"
+INPUT_FILE = "data/sample_sysmon_events.csv"
+OUTPUT_FILE = "reports/sample_sysmon_detection_alerts.csv"
 
 OFFICE_PROCESSES = {
     "winword.exe",
@@ -143,7 +143,7 @@ def main():
         detections = detect_process_activity(event) 
 
         for detection in detections:
-            detection_counts[detection] += 1
+            detection_counts[detection["Detection"]] += 1
 
             alert_rows.append({
                 "Timestamp": event["time"],

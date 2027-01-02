@@ -1,0 +1,2 @@
+﻿Login Timestamp,Account,Source IP,Logon Type,Workstation,Previous Failed Logins,Process Timestamp,Process,Command Line,Parent Process,Detection,Process Severity,Description,Time Difference (Seconds),Correlation,Correlation Severity
+2026-12-29 09:15:00,alice,192.168.1.14,2,,0,2026-12-29 09:20:05,C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe,"powershell.exe -NoProfile -Command ""Get-Date""",C:\Program Files\Microsoft Office\WINWORD.EXE,Suspicious Office Child Process,HIGH,winword.exe launched powershell.exe.,305,Suspicious Process After Successful Login,MEDIUM
