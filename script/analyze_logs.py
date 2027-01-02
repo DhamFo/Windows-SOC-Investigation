@@ -532,7 +532,6 @@ def generate_incident_timelines(events, incidents):
 
         related_events.sort(key=lambda event: event["time"])
 
-        print(related_events)
         for event in related_events:
 
             # Check whether the event directly matches an alert
@@ -769,10 +768,10 @@ def generate_report(incidents, input_filename):
     <footer>
         <p>Windows SOC Automated Reporting System</p>
     </footer>
-
-    <script src="{report_type}_incident_data.js"></script>
-    <script src="../web/report.js"><script>
 </body>
+<script src="{report_type}_incident_data.js"></script>
+<script src="../web/report.js"></script>
+
 """
 
     with open(html_file, "w", encoding="utf-8") as file:

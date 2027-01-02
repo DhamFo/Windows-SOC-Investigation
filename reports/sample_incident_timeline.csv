@@ -1,11 +1,578 @@
 ﻿Incident ID,Timestamp,Event ID,Event Type,Account,Source IP,Process Name,Logon Type,Message,Classification
-INC-001,2026-12-29 10:12:00,4625,Failed Login,admin,208.0.113.45,-,10,An account failed to log on. Bad password.,CONTEXT
-INC-001,2026-12-29 10:12:15,4625,Failed Login,admin,208.0.113.45,-,10,An account failed to log on. Bad password.,CONTEXT
-INC-001,2026-12-29 10:12:30,4625,Failed Login,admin,208.0.113.45,-,10,An account failed to log on. Bad password.,SUSPICIOUS
-INC-001,2026-12-29 10:12:45,4625,Failed Login,admin,208.0.113.45,-,10,An account failed to log on. Bad password.,CONTEXT
-INC-001,2026-12-29 10:13:00,4625,Failed Login,admin,208.0.113.45,-,10,An account failed to log on. Bad password.,CONTEXT
-INC-001,2026-12-29 10:13:30,4624,Successful Login,admin,208.0.113.45,winlogon.exe,10,An account was successfully logged on via RDP.,CONTEXT
-INC-001,2026-12-29 10:13:32,4672,Special Privileges Assigned,admin,208.0.113.45,-,10,Special privileges assigned to new logon.,SUSPICIOUS
-INC-002,2026-12-29 10:15:30,4720,User Account Created,svc_backup,LOCAL,net.exe,-,A user account was created by admin.,SUSPICIOUS
-INC-002,2026-12-29 10:15:50,4732,Group Membership Changed,svc_backup,LOCAL,net.exe,-,Member added to security-enabled local group: Administrators.,SUSPICIOUS
-INC-002,2026-12-29 10:16:30,4688,Process Creation,svc_backup,LOCAL,powershell.exe -enc UwB0AGEAcgB0AC0AUAByAG8AYwBlAHMAcwA=,-,A new process has been created.,SUSPICIOUS
+INC-001,2027-01-01 12:41:21,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 12:41:21,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 12:44:25,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 12:44:25,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 12:46:00,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 12:46:00,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 13:04:52,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 13:04:52,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 13:05:17,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 13:05:17,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 13:10:26,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 13:10:26,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 13:25:26,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 13:25:26,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 13:28:46,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 13:28:46,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 13:30:58,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 13:30:58,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 13:31:19,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 13:31:19,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 13:32:37,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 13:32:37,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 13:33:40,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 13:33:40,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 13:34:43,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 13:34:43,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 13:35:07,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 13:35:07,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 13:35:43,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 13:35:43,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 13:36:45,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 13:36:45,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 13:37:43,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 13:37:43,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 13:38:43,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 13:38:43,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 13:39:43,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 13:39:43,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 13:40:29,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 13:40:29,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 13:40:43,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 13:40:43,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 13:41:45,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 13:41:45,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 13:42:16,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 13:42:16,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 13:42:43,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 13:42:43,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 13:43:43,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 13:43:43,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 13:44:43,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 13:44:43,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 13:44:57,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 13:44:57,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 13:45:01,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 13:45:01,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-001,2027-01-01 13:45:43,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-001,2027-01-01 13:45:43,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-002,2027-01-01 14:54:54,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-002,2027-01-01 14:54:54,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-002,2027-01-01 14:54:58,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-002,2027-01-01 14:54:58,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-002,2027-01-01 14:55:01,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-002,2027-01-01 14:55:01,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-002,2027-01-01 14:59:28,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-002,2027-01-01 14:59:28,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-002,2027-01-01 15:08:51,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-002,2027-01-01 15:08:51,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-002,2027-01-01 15:09:51,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-002,2027-01-01 15:09:51,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-002,2027-01-01 15:12:51,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-002,2027-01-01 15:12:51,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-002,2027-01-01 15:16:51,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-002,2027-01-01 15:16:51,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-002,2027-01-01 15:17:00,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-002,2027-01-01 15:17:00,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-002,2027-01-01 15:20:27,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-002,2027-01-01 15:20:27,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-002,2027-01-01 15:24:51,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-002,2027-01-01 15:24:51,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-002,2027-01-01 15:24:51,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-002,2027-01-01 15:24:51,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-002,2027-01-01 15:25:39,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-002,2027-01-01 15:25:39,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-002,2027-01-01 15:31:51,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-002,2027-01-01 15:31:51,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-002,2027-01-01 15:37:15,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-002,2027-01-01 15:37:15,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-002,2027-01-01 15:39:51,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-002,2027-01-01 15:39:51,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-002,2027-01-01 15:39:51,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-002,2027-01-01 15:39:51,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-002,2027-01-01 15:43:51,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-002,2027-01-01 15:43:51,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-002,2027-01-01 15:47:51,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-002,2027-01-01 15:47:51,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-002,2027-01-01 15:51:51,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-002,2027-01-01 15:51:51,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-002,2027-01-01 15:54:52,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-002,2027-01-01 15:54:52,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-002,2027-01-01 15:55:51,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-002,2027-01-01 15:55:51,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-002,2027-01-01 16:04:51,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-002,2027-01-01 16:04:51,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-002,2027-01-01 16:09:52,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-002,2027-01-01 16:09:52,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-002,2027-01-01 16:13:51,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-002,2027-01-01 16:13:51,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-003,2027-01-01 14:54:48,4688,Process Creation,USER,,C:\Users\USER\AppData\Roaming\Zoom\bin\Zoom.exe,,,CONTEXT
+INC-003,2027-01-01 14:54:48,4688,Process Creation,USER,,C:\Program Files\WindowsApps\Microsoft.WindowsStore_22611.1401.10.0_x64__8wekyb3d8bbwe\StoreDesktopExtension.exe,,,CONTEXT
+INC-003,2027-01-01 14:54:51,4688,Process Creation,USER,,C:\Windows\SystemApps\Microsoft.LockApp_cw5n1h2txyewy\LockApp.exe,,,CONTEXT
+INC-003,2027-01-01 14:54:52,4688,Process Creation,USER,,C:\Windows\System32\RuntimeBroker.exe,,,CONTEXT
+INC-003,2027-01-01 14:54:52,4688,Process Creation,USER,,C:\Program Files\WindowsApps\Microsoft.WindowsStore_22611.1401.10.0_x64__8wekyb3d8bbwe\StoreDesktopExtension.exe,,,CONTEXT
+INC-003,2027-01-01 14:54:55,4625,Failed Login,USER,127.0.0.1,,2,,CONTEXT
+INC-003,2027-01-01 14:54:55,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-003,2027-01-01 14:55:00,4634,Logout,USER,,,2,,SUSPICIOUS
+INC-003,2027-01-01 14:55:00,4634,Logout,USER,,,2,,SUSPICIOUS
+INC-003,2027-01-01 14:55:00,4672,Special Privileges Assigned,USER,,,,,SUSPICIOUS
+INC-003,2027-01-01 14:55:00,4624,Successful Login,USER,127.0.0.1,,2,,SUSPICIOUS
+INC-003,2027-01-01 14:55:00,4624,Successful Login,USER,127.0.0.1,,2,,SUSPICIOUS
+INC-003,2027-01-01 14:55:01,4688,Process Creation,USER,,C:\Program Files\Google\Chrome\Application\PlatformExperienceHelper\platform_experience_helper.exe,,,CONTEXT
+INC-003,2027-01-01 14:55:05,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-003,2027-01-01 14:55:05,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-003,2027-01-01 14:55:31,4688,Process Creation,USER,,C:\Windows\System32\taskhostw.exe,,,CONTEXT
+INC-003,2027-01-01 14:55:33,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-003,2027-01-01 14:56:38,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-003,2027-01-01 14:57:03,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-003,2027-01-01 14:57:08,4688,Process Creation,USER,,C:\Windows\System32\RuntimeBroker.exe,,,CONTEXT
+INC-003,2027-01-01 14:57:08,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-003,2027-01-01 14:57:08,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-003,2027-01-01 14:57:08,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-003,2027-01-01 14:57:09,4688,Process Creation,USER,,C:\Program Files\WindowsApps\Microsoft.DesktopAppInstaller_1.30.319.0_x64__8wekyb3d8bbwe\WindowsPackageManagerServer.exe,,,CONTEXT
+INC-003,2027-01-01 14:58:33,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-003,2027-01-01 15:00:01,4688,Process Creation,USER,,C:\Program Files (x86)\Microsoft\Edge\Application\PlatformExperiencesHelper\platform_experiences_helper.exe,,,CONTEXT
+INC-003,2027-01-01 15:00:03,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-003,2027-01-01 15:00:45,4688,Process Creation,USER,,C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SoftLandingTask\SoftLandingTask.exe,,,CONTEXT
+INC-003,2027-01-01 15:00:45,4688,Process Creation,USER,,C:\Windows\System32\taskhostw.exe,,,CONTEXT
+INC-003,2027-01-01 15:01:33,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-003,2027-01-01 15:03:03,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-003,2027-01-01 15:04:33,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-003,2027-01-01 15:04:47,4688,Process Creation,USER,,C:\Windows\System32\SecurityHealth\10.0.29700.1004-0\SecurityHealthHost.exe,,,CONTEXT
+INC-003,2027-01-01 15:04:47,4688,Process Creation,USER,,C:\Windows\System32\smartscreen.exe,,,CONTEXT
+INC-003,2027-01-01 15:04:47,4688,Process Creation,USER,,C:\Windows\System32\SecurityHealth\10.0.29700.1004-0\SecurityHealthHost.exe,,,CONTEXT
+INC-003,2027-01-01 15:04:50,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-003,2027-01-01 15:04:52,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-004,2027-01-01 19:57:28,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-004,2027-01-01 19:57:28,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-004,2027-01-01 19:57:29,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-004,2027-01-01 19:57:29,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-004,2027-01-01 19:57:36,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-004,2027-01-01 19:57:36,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-004,2027-01-01 20:03:28,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-004,2027-01-01 20:03:28,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-004,2027-01-01 20:03:29,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-004,2027-01-01 20:03:29,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-004,2027-01-01 20:08:25,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-004,2027-01-01 20:08:25,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-004,2027-01-01 20:08:25,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-004,2027-01-01 20:08:25,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-004,2027-01-01 20:08:25,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-004,2027-01-01 20:08:25,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-004,2027-01-01 20:08:25,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-004,2027-01-01 20:08:25,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-004,2027-01-01 20:08:27,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-004,2027-01-01 20:08:27,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-004,2027-01-01 20:17:20,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-004,2027-01-01 20:17:20,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-004,2027-01-01 20:27:27,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-004,2027-01-01 20:27:27,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-004,2027-01-01 20:29:20,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-004,2027-01-01 20:29:20,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-004,2027-01-01 20:41:34,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-004,2027-01-01 20:41:34,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-004,2027-01-01 20:42:28,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-004,2027-01-01 20:42:28,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-004,2027-01-01 20:49:58,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-004,2027-01-01 20:49:58,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-004,2027-01-01 20:49:58,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-004,2027-01-01 20:49:58,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-004,2027-01-01 20:51:05,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-004,2027-01-01 20:51:05,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-004,2027-01-01 20:57:28,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-004,2027-01-01 20:57:28,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-004,2027-01-01 21:02:56,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-004,2027-01-01 21:02:56,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-004,2027-01-01 21:14:44,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-004,2027-01-01 21:14:44,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-004,2027-01-01 21:14:44,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-004,2027-01-01 21:14:44,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-004,2027-01-01 21:14:58,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-004,2027-01-01 21:14:58,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-004,2027-01-01 21:27:43,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-004,2027-01-01 21:27:43,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-004,2027-01-01 21:27:44,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-004,2027-01-01 21:27:44,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-004,2027-01-01 21:27:46,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-004,2027-01-01 21:27:46,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-005,2027-01-01 19:57:28,4688,Process Creation,USER,,C:\Windows\System32\taskhostw.exe,,,CONTEXT
+INC-005,2027-01-01 19:57:28,4688,Process Creation,USER,,C:\Program Files\Microsoft Office\root\vfs\ProgramFilesCommonX64\Microsoft Shared\OFFICE16\opushutil.exe,,,CONTEXT
+INC-005,2027-01-01 19:57:28,4688,Process Creation,USER,,C:\Program Files\Microsoft Office\root\vfs\ProgramFilesCommonX64\Microsoft Shared\OFFICE16\opushutil.exe,,,CONTEXT
+INC-005,2027-01-01 19:57:28,4688,Process Creation,USER,,C:\Users\USER\AppData\Roaming\Zoom\bin\Zoom.exe,,,CONTEXT
+INC-005,2027-01-01 19:57:36,4688,Process Creation,USER,,C:\Program Files\Google\Chrome\Application\PlatformExperienceHelper\platform_experience_helper.exe,,,SUSPICIOUS
+INC-005,2027-01-01 19:57:36,4634,Logout,USER,,,2,,SUSPICIOUS
+INC-005,2027-01-01 19:57:36,4634,Logout,USER,,,2,,SUSPICIOUS
+INC-005,2027-01-01 19:57:36,4672,Special Privileges Assigned,USER,,,,,SUSPICIOUS
+INC-005,2027-01-01 19:57:36,4624,Successful Login,USER,127.0.0.1,,2,,SUSPICIOUS
+INC-005,2027-01-01 19:57:36,4624,Successful Login,USER,127.0.0.1,,2,,SUSPICIOUS
+INC-005,2027-01-01 19:58:07,4688,Process Creation,USER,,C:\Windows\System32\taskhostw.exe,,,CONTEXT
+INC-005,2027-01-01 19:58:13,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-005,2027-01-01 19:58:50,4688,Process Creation,USER,,C:\Program Files\Microsoft Office\root\Office16\SDXHelper.exe,,,CONTEXT
+INC-005,2027-01-01 19:58:50,4688,Process Creation,USER,,C:\Windows\System32\taskhostw.exe,,,CONTEXT
+INC-005,2027-01-01 19:58:50,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-005,2027-01-01 19:58:51,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-005,2027-01-01 19:58:51,4688,Process Creation,USER,,C:\Program Files\Common Files\microsoft shared\ClickToRun\OfficeClickToRun.exe,,,CONTEXT
+INC-005,2027-01-01 19:58:52,4688,Process Creation,USER,,C:\Windows\System32\RuntimeBroker.exe,,,CONTEXT
+INC-005,2027-01-01 19:58:52,4688,Process Creation,USER,,C:\Windows\System32\smartscreen.exe,,,CONTEXT
+INC-005,2027-01-01 19:58:52,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-005,2027-01-01 19:58:53,4688,Process Creation,USER,,C:\Program Files\Microsoft Office\root\Office16\SDXHelper.exe,,,CONTEXT
+INC-005,2027-01-01 19:59:43,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-005,2027-01-01 20:01:13,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-005,2027-01-01 20:01:51,4688,Process Creation,USER,,C:\Program Files\WindowsApps\Microsoft.DesktopAppInstaller_1.30.319.0_x64__8wekyb3d8bbwe\WindowsPackageManagerServer.exe,,,CONTEXT
+INC-005,2027-01-01 20:01:51,4688,Process Creation,USER,,C:\Program Files\WindowsApps\Microsoft.WindowsStore_22611.1401.10.0_x64__8wekyb3d8bbwe\StoreDesktopExtension.exe,,,CONTEXT
+INC-005,2027-01-01 20:01:51,4688,Process Creation,USER,,C:\Windows\System32\RuntimeBroker.exe,,,CONTEXT
+INC-005,2027-01-01 20:01:51,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-005,2027-01-01 20:01:51,4688,Process Creation,USER,,C:\Program Files\WindowsApps\Microsoft.WindowsStore_22611.1401.10.0_x64__8wekyb3d8bbwe\StoreDesktopExtension.exe,,,CONTEXT
+INC-005,2027-01-01 20:02:37,4688,Process Creation,USER,,C:\Program Files (x86)\Microsoft\Edge\Application\PlatformExperiencesHelper\platform_experiences_helper.exe,,,CONTEXT
+INC-005,2027-01-01 20:02:43,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-005,2027-01-01 20:03:25,4688,Process Creation,USER,,C:\Program Files\Microsoft Office\root\vfs\ProgramFilesCommonX64\Microsoft Shared\OFFICE16\opushutil.exe,,,CONTEXT
+INC-005,2027-01-01 20:03:25,4688,Process Creation,USER,,C:\Program Files\Microsoft Office\root\vfs\ProgramFilesCommonX64\Microsoft Shared\OFFICE16\opushutil.exe,,,CONTEXT
+INC-005,2027-01-01 20:03:25,4688,Process Creation,USER,,C:\Program Files (x86)\Microsoft\Edge\Application\PlatformExperiencesHelper\platform_experiences_helper.exe,,,CONTEXT
+INC-005,2027-01-01 20:03:25,4688,Process Creation,USER,,C:\Program Files\Google\Chrome\Application\PlatformExperienceHelper\platform_experience_helper.exe,,,CONTEXT
+INC-005,2027-01-01 20:03:25,4688,Process Creation,USER,,C:\Program Files (x86)\Microsoft\Edge\Application\PlatformExperiencesHelper\platform_experiences_helper.exe,,,CONTEXT
+INC-005,2027-01-01 20:03:27,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-005,2027-01-01 20:04:13,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-005,2027-01-01 20:04:27,4688,Process Creation,USER,,C:\Windows\System32\SearchProtocolHost.exe,,,CONTEXT
+INC-005,2027-01-01 20:04:27,4688,Process Creation,USER,,C:\Windows\System32\RuntimeBroker.exe,,,CONTEXT
+INC-005,2027-01-01 20:05:43,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-005,2027-01-01 20:07:14,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-005,2027-01-01 20:07:27,4688,Process Creation,USER,,C:\Windows\System32\SecurityHealth\10.0.29700.1004-0\SecurityHealthHost.exe,,,CONTEXT
+INC-005,2027-01-01 20:07:27,4688,Process Creation,USER,,C:\Windows\System32\SecurityHealth\10.0.29700.1004-0\SecurityHealthHost.exe,,,CONTEXT
+INC-006,2027-01-01 21:05:46,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-006,2027-01-01 21:06:29,4688,Process Creation,USER,,C:\Windows\System32\taskhostw.exe,,,CONTEXT
+INC-006,2027-01-01 21:14:45,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-006,2027-01-01 21:14:58,4688,Process Creation,USER,,C:\Program Files\Google\Chrome\Application\PlatformExperienceHelper\platform_experience_helper.exe,,,SUSPICIOUS
+INC-006,2027-01-01 21:14:58,4634,Logout,USER,,,2,,SUSPICIOUS
+INC-006,2027-01-01 21:14:58,4634,Logout,USER,,,2,,SUSPICIOUS
+INC-006,2027-01-01 21:14:58,4672,Special Privileges Assigned,USER,,,,,SUSPICIOUS
+INC-006,2027-01-01 21:14:58,4624,Successful Login,USER,127.0.0.1,,2,,SUSPICIOUS
+INC-006,2027-01-01 21:14:58,4624,Successful Login,USER,127.0.0.1,,2,,SUSPICIOUS
+INC-006,2027-01-01 21:15:28,4688,Process Creation,USER,,C:\Windows\System32\taskhostw.exe,,,CONTEXT
+INC-006,2027-01-01 21:15:30,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-006,2027-01-01 21:17:00,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-006,2027-01-01 21:18:30,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-006,2027-01-01 21:19:58,4688,Process Creation,USER,,C:\Program Files (x86)\Microsoft\Edge\Application\PlatformExperiencesHelper\platform_experiences_helper.exe,,,CONTEXT
+INC-006,2027-01-01 21:20:00,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-006,2027-01-01 21:21:30,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-006,2027-01-01 21:23:00,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-006,2027-01-01 21:24:31,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-006,2027-01-01 21:24:43,4688,Process Creation,USER,,C:\Windows\System32\SecurityHealth\10.0.29700.1004-0\SecurityHealthHost.exe,,,CONTEXT
+INC-006,2027-01-01 21:24:43,4688,Process Creation,USER,,C:\Windows\System32\smartscreen.exe,,,CONTEXT
+INC-006,2027-01-01 21:24:43,4688,Process Creation,USER,,C:\Windows\System32\SecurityHealth\10.0.29700.1004-0\SecurityHealthHost.exe,,,CONTEXT
+INC-007,2027-01-01 21:27:43,4688,Process Creation,DWM-20,,C:\Windows\System32\dwm.exe,,,SUSPICIOUS
+INC-007,2027-01-01 21:27:43,4672,Special Privileges Assigned,DWM-20,,,,,SUSPICIOUS
+INC-007,2027-01-01 21:27:43,4672,Special Privileges Assigned,DWM-20,,,,,SUSPICIOUS
+INC-007,2027-01-01 21:27:43,4624,Successful Login,DWM-20,-,,2,,SUSPICIOUS
+INC-007,2027-01-01 21:27:43,4624,Successful Login,DWM-20,-,,2,,SUSPICIOUS
+INC-008,2027-01-02 10:01:09,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:01:09,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:01:11,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:01:11,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:01:18,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:01:18,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:01:32,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:01:32,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:01:33,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:01:33,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:01:34,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:01:34,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:01:57,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:01:57,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:01:59,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:01:59,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:02:14,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:02:14,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:02:17,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:02:17,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:05:28,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:05:28,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:07:10,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:07:10,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:07:10,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:07:10,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:11:11,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:11:11,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:15:38,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:15:38,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:16:20,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:16:20,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:16:37,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:16:37,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:16:47,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:16:47,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:18:04,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:18:04,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:22:28,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:22:28,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:31:20,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:31:20,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:31:37,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:31:37,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:35:29,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:35:29,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:36:20,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:36:20,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:40:18,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:40:18,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:43:10,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:43:10,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:46:37,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:46:37,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:58:45,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:58:45,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 10:58:49,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 10:58:49,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:00:21,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:00:21,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:01:37,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:01:37,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:09:34,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:09:34,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:10:52,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:10:52,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:11:55,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:11:55,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:12:33,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:12:33,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:12:58,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:12:58,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:13:58,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:13:58,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:15:00,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:15:00,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:15:41,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:15:41,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:15:58,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:15:58,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:16:37,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:16:37,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:16:51,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:16:51,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:16:55,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:16:55,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:16:58,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:16:58,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:17:58,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:17:58,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:18:58,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:18:58,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:20:00,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:20:00,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:20:54,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:20:54,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:20:58,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:20:58,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:22:00,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:22:00,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:22:58,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:22:58,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:23:58,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:23:58,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:24:58,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:24:58,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:25:55,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:25:55,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:25:58,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:25:58,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:27:00,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:27:00,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:28:00,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:28:00,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:28:58,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:28:58,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:29:58,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:29:58,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:30:55,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:30:55,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:30:58,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:30:58,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:31:38,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:31:38,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:32:05,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:32:05,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:32:05,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:32:05,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:32:11,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:32:11,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:32:16,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:32:16,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:32:34,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:32:34,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:35:20,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:35:20,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:37:07,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:37:07,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:37:17,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:37:17,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:46:38,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:46:38,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:48:16,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:48:16,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:48:17,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:48:17,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:48:20,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:48:20,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 11:51:46,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 11:51:46,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-008,2027-01-02 12:01:38,4672,Special Privileges Assigned,SYSTEM,,,,,SUSPICIOUS
+INC-008,2027-01-02 12:01:38,4624,Successful Login,SYSTEM,-,,5,,SUSPICIOUS
+INC-009,2027-01-02 10:01:17,4672,Special Privileges Assigned,USER,,,,,SUSPICIOUS
+INC-009,2027-01-02 10:01:17,4624,Successful Login,USER,127.0.0.1,,2,,SUSPICIOUS
+INC-009,2027-01-02 10:01:17,4624,Successful Login,USER,127.0.0.1,,2,,SUSPICIOUS
+INC-009,2027-01-02 10:01:18,4688,Process Creation,USER,,C:\Windows\System32\svchost.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:18,4688,Process Creation,USER,,C:\Windows\System32\sihost.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:18,4688,Process Creation,USER,,C:\Program Files\Synaptics\SynTP\SynTPEnh.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:18,4688,Process Creation,USER,,C:\Program Files (x86)\Symantec\Symantec Endpoint Protection\14.2.758.0000.105\Bin\ccSvcHst.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:18,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:19,4688,Process Creation,USER,,C:\Program Files\Synaptics\SynTP\SynTPHelper.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:19,4688,Process Creation,USER,,C:\Program Files\Microsoft Office\root\vfs\ProgramFilesCommonX64\Microsoft Shared\OFFICE16\opushutil.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:19,4688,Process Creation,USER,,C:\Windows\System32\userinit.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:19,4688,Process Creation,USER,,C:\Windows\System32\taskhostw.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:19,4688,Process Creation,USER,,C:\Windows\System32\taskhostw.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:19,4688,Process Creation,USER,,C:\Windows\System32\MicTray64.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:19,4688,Process Creation,USER,,C:\Windows\System32\taskhostw.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:19,4688,Process Creation,USER,,C:\Windows\System32\svchost.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:19,4688,Process Creation,USER,,C:\Windows\System32\svchost.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:19,4688,Process Creation,USER,,C:\Windows\System32\DriverStore\FileRepository\cui_dch.inf_amd64_bdd49bbe6b990549\igfxEM.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:20,4688,Process Creation,USER,,C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\CrossDeviceResume.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:20,4688,Process Creation,USER,,C:\Program Files\Microsoft Office\root\vfs\ProgramFilesCommonX64\Microsoft Shared\OFFICE16\opushutil.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:22,4688,Process Creation,USER,,C:\Program Files\WindowsApps\MicrosoftWindows.CrossDevice_1.26102.73.0_x64__cw5n1h2txyewy\CrossDeviceService.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:22,4688,Process Creation,USER,,C:\Windows\System32\svchost.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:23,4688,Process Creation,USER,,C:\Windows\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\StartMenuExperienceHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:23,4688,Process Creation,USER,,C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SearchHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:23,4688,Process Creation,USER,,C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SoftLandingTask\SoftLandingTask.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:23,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:24,4688,Process Creation,USER,,C:\Windows\System32\RuntimeBroker.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:24,4688,Process Creation,USER,,C:\Windows\System32\svchost.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:24,4688,Process Creation,USER,,C:\Program Files\WindowsApps\MicrosoftWindows.Client.WebExperience_526.28801.60.0_x64__cw5n1h2txyewy\WidgetBoard.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:24,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:26,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:26,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:26,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:26,4688,Process Creation,USER,,C:\Program Files\WindowsApps\Microsoft.WidgetsPlatformRuntime_1.6.23.0_x64__8wekyb3d8bbwe\WidgetService\WidgetService.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:30,4688,Process Creation,USER,,C:\Windows\System32\mobsync.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:31,4688,Process Creation,USER,,C:\Windows\System32\ctfmon.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:32,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:32,4688,Process Creation,USER,,C:\Program Files\WindowsApps\Microsoft.StartExperiencesApp_1.398.10.0_x64__8wekyb3d8bbwe\MicrosoftStartFeedProvider\MicrosoftStartFeedProvider.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:32,4688,Process Creation,USER,,C:\Windows\System32\RuntimeBroker.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:33,4688,Process Creation,USER,,C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\TextInputHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:35,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:37,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:38,4688,Process Creation,USER,,C:\Program Files\WindowsApps\Microsoft.YourPhone_1.26112.114.0_x64__8wekyb3d8bbwe\PhoneExperienceHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:38,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:43,4688,Process Creation,USER,,C:\Windows\System32\smartscreen.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:44,4688,Process Creation,USER,,C:\Windows\System32\svchost.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:46,4688,Process Creation,USER,,C:\Windows\System32\svchost.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:47,4688,Process Creation,USER,,C:\Windows\System32\svchost.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:49,4688,Process Creation,USER,,C:\Windows\System32\wlrmdr.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:50,4688,Process Creation,USER,,C:\Windows\System32\taskhostw.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:55,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:55,4688,Process Creation,USER,,C:\Program Files\CONEXANT\Flow\Flow.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:55,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:57,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-009,2027-01-02 10:01:59,4688,Process Creation,USER,,C:\Users\USER\AppData\Local\Microsoft\OneDrive\26.228.1122.0005\FileCoAuth.exe,,,CONTEXT
+INC-009,2027-01-02 10:02:00,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:02:00,4688,Process Creation,USER,,C:\Windows\UUS\amd64\MoNotificationUx.exe,,,CONTEXT
+INC-009,2027-01-02 10:02:04,4688,Process Creation,USER,,C:\Windows\UUS\amd64\MoNotificationUx.exe,,,CONTEXT
+INC-009,2027-01-02 10:02:08,4688,Process Creation,USER,,C:\Users\USER\AppData\Local\Microsoft\OneDrive\26.228.1122.0005\FileCoAuth.exe,,,CONTEXT
+INC-009,2027-01-02 10:02:10,4688,Process Creation,USER,,C:\Windows\System32\RuntimeBroker.exe,,,CONTEXT
+INC-009,2027-01-02 10:02:10,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-009,2027-01-02 10:02:10,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:02:12,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-009,2027-01-02 10:02:16,4688,Process Creation,USER,,C:\Users\USER\AppData\Local\Microsoft\OneDrive\26.228.1122.0005\FileCoAuth.exe,,,CONTEXT
+INC-009,2027-01-02 10:02:17,4688,Process Creation,USER,,C:\Windows\System32\rundll32.exe,,,CONTEXT
+INC-009,2027-01-02 10:02:23,4688,Process Creation,USER,,C:\Program Files\WindowsApps\Microsoft.DesktopAppInstaller_1.30.319.0_x64__8wekyb3d8bbwe\WindowsPackageManagerServer.exe,,,CONTEXT
+INC-009,2027-01-02 10:02:23,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:02:25,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-009,2027-01-02 10:02:32,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:02:36,4688,Process Creation,USER,,C:\Users\USER\AppData\Local\Microsoft\OneDrive\26.228.1122.0005\FileCoAuth.exe,,,CONTEXT
+INC-009,2027-01-02 10:02:42,4688,Process Creation,USER,,C:\Windows\System32\RuntimeBroker.exe,,,CONTEXT
+INC-009,2027-01-02 10:02:43,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-009,2027-01-02 10:02:48,4688,Process Creation,USER,,C:\Windows\System32\rundll32.exe,,,CONTEXT
+INC-009,2027-01-02 10:02:50,4688,Process Creation,USER,,C:\Windows\System32\CompPkgSrv.exe,,,CONTEXT
+INC-009,2027-01-02 10:02:57,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:03:03,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-009,2027-01-02 10:03:27,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-009,2027-01-02 10:03:28,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-009,2027-01-02 10:03:29,4688,Process Creation,USER,,C:\Windows\System32\SecurityHealth\10.0.29700.1004-0\SecurityHealthHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:03:29,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-009,2027-01-02 10:03:30,4688,Process Creation,USER,,C:\Windows\SystemApps\ShellExperienceHost_cw5n1h2txyewy\ShellExperienceHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:03:31,4688,Process Creation,USER,,C:\Windows\System32\RuntimeBroker.exe,,,CONTEXT
+INC-009,2027-01-02 10:03:56,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-009,2027-01-02 10:04:56,4688,Process Creation,USER,,C:\Windows\System32\RuntimeBroker.exe,,,CONTEXT
+INC-009,2027-01-02 10:04:56,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:04:57,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-009,2027-01-02 10:05:22,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:05:23,4688,Process Creation,USER,,C:\Windows\System32\RuntimeBroker.exe,,,CONTEXT
+INC-009,2027-01-02 10:05:23,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:05:36,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:05:36,4688,Process Creation,USER,,C:\Program Files\WindowsApps\Microsoft.WindowsStore_22611.1401.10.0_x64__8wekyb3d8bbwe\StoreDesktopExtension.exe,,,CONTEXT
+INC-009,2027-01-02 10:05:36,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:05:36,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:05:36,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:05:36,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:05:36,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:05:36,4688,Process Creation,USER,,C:\Program Files\WindowsApps\Microsoft.WindowsStore_22611.1401.10.0_x64__8wekyb3d8bbwe\StoreDesktopExtension.exe,,,CONTEXT
+INC-009,2027-01-02 10:05:37,4688,Process Creation,USER,,C:\Program Files\WindowsApps\Microsoft.DesktopAppInstaller_1.30.319.0_x64__8wekyb3d8bbwe\WindowsPackageManagerServer.exe,,,CONTEXT
+INC-009,2027-01-02 10:05:37,4688,Process Creation,USER,,C:\Windows\System32\RuntimeBroker.exe,,,CONTEXT
+INC-009,2027-01-02 10:05:37,4688,Process Creation,USER,,C:\Windows\System32\RuntimeBroker.exe,,,CONTEXT
+INC-009,2027-01-02 10:05:51,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-009,2027-01-02 10:05:51,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-009,2027-01-02 10:06:01,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:06:20,4688,Process Creation,USER,,C:\Windows\System32\taskhostw.exe,,,CONTEXT
+INC-009,2027-01-02 10:06:27,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-009,2027-01-02 10:07:05,4688,Process Creation,USER,,C:\Program Files\Microsoft Office\root\vfs\ProgramFilesCommonX64\Microsoft Shared\OFFICE16\ActionsServer\ActionsServer.exe,,,CONTEXT
+INC-009,2027-01-02 10:07:05,4688,Process Creation,USER,,C:\Program Files\Microsoft Office\root\vfs\ProgramFilesCommonX64\Microsoft Shared\OFFICE16\ActionsServer\ActionsServer.exe,,,CONTEXT
+INC-009,2027-01-02 10:07:06,4688,Process Creation,USER,,C:\Windows\System32\RuntimeBroker.exe,,,CONTEXT
+INC-009,2027-01-02 10:07:06,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:07:13,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-009,2027-01-02 10:07:57,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-009,2027-01-02 10:08:28,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-009,2027-01-02 10:08:28,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-009,2027-01-02 10:09:27,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-009,2027-01-02 10:10:47,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-009,2027-01-02 10:10:48,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-009,2027-01-02 10:10:58,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-009,2027-01-02 10:11:10,4688,Process Creation,USER,,C:\Windows\System32\SecurityHealth\10.0.29700.1004-0\SecurityHealthHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:11:10,4688,Process Creation,USER,,C:\Windows\System32\SecurityHealth\10.0.29700.1004-0\SecurityHealthHost.exe,,,CONTEXT
+INC-009,2027-01-02 10:11:11,4688,Process Creation,USER,,C:\Windows\System32\SecurityHealth\10.0.29700.1004-0\SecurityHealthHost.exe,,,CONTEXT
+INC-010,2027-01-02 11:22:52,4688,Process Creation,USER,,C:\Windows\System32\DeviceCensus.exe,,,CONTEXT
+INC-010,2027-01-02 11:23:02,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-010,2027-01-02 11:24:32,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-010,2027-01-02 11:26:02,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-010,2027-01-02 11:27:32,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-010,2027-01-02 11:29:02,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-010,2027-01-02 11:29:12,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-010,2027-01-02 11:29:13,4688,Process Creation,USER,,C:\Windows\System32\RuntimeBroker.exe,,,CONTEXT
+INC-010,2027-01-02 11:30:32,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-010,2027-01-02 11:31:52,4688,Process Creation,USER,,C:\Windows\SystemApps\Microsoft.LockApp_cw5n1h2txyewy\LockApp.exe,,,CONTEXT
+INC-010,2027-01-02 11:31:53,4688,Process Creation,USER,,C:\Windows\System32\RuntimeBroker.exe,,,CONTEXT
+INC-010,2027-01-02 11:32:06,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-010,2027-01-02 11:32:11,4625,Failed Login,USER,127.0.0.1,,2,,CONTEXT
+INC-010,2027-01-02 11:32:16,4688,Process Creation,USER,,C:\Program Files\Google\Chrome\Application\PlatformExperienceHelper\platform_experience_helper.exe,,,SUSPICIOUS
+INC-010,2027-01-02 11:32:16,4634,Logout,USER,,,2,,SUSPICIOUS
+INC-010,2027-01-02 11:32:16,4634,Logout,USER,,,2,,SUSPICIOUS
+INC-010,2027-01-02 11:32:16,4672,Special Privileges Assigned,USER,,,,,SUSPICIOUS
+INC-010,2027-01-02 11:32:16,4624,Successful Login,USER,127.0.0.1,,2,,SUSPICIOUS
+INC-010,2027-01-02 11:32:16,4624,Successful Login,USER,127.0.0.1,,2,,SUSPICIOUS
+INC-010,2027-01-02 11:32:21,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-010,2027-01-02 11:32:21,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-010,2027-01-02 11:32:28,4688,Process Creation,USER,,C:\Windows\System32\smartscreen.exe,,,CONTEXT
+INC-010,2027-01-02 11:32:38,4688,Process Creation,USER,,C:\Windows\System32\dllhost.exe,,,CONTEXT
+INC-010,2027-01-02 11:32:46,4688,Process Creation,USER,,C:\Windows\System32\taskhostw.exe,,,CONTEXT
+INC-010,2027-01-02 11:32:51,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-010,2027-01-02 11:34:21,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-010,2027-01-02 11:35:48,4688,Process Creation,USER,,C:\Windows\System32\CompPkgSrv.exe,,,CONTEXT
+INC-010,2027-01-02 11:35:51,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-010,2027-01-02 11:37:07,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-010,2027-01-02 11:37:08,4688,Process Creation,USER,,C:\Windows\System32\RuntimeBroker.exe,,,CONTEXT
+INC-010,2027-01-02 11:37:09,4688,Process Creation,USER,,C:\Windows\System32\backgroundTaskHost.exe,,,CONTEXT
+INC-010,2027-01-02 11:37:17,4688,Process Creation,USER,,C:\Program Files (x86)\Microsoft\Edge\Application\PlatformExperiencesHelper\platform_experiences_helper.exe,,,CONTEXT
+INC-010,2027-01-02 11:37:21,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-010,2027-01-02 11:38:51,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-010,2027-01-02 11:40:22,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-010,2027-01-02 11:41:52,4688,Process Creation,USER,,C:\Program Files\CONEXANT\SA3\HP-NB-AIO\SmartAudio3.exe,,,CONTEXT
+INC-010,2027-01-02 11:42:04,4688,Process Creation,USER,,C:\Windows\System32\SecurityHealth\10.0.29700.1004-0\SecurityHealthHost.exe,,,CONTEXT
+INC-010,2027-01-02 11:42:04,4688,Process Creation,USER,,C:\Windows\System32\smartscreen.exe,,,CONTEXT
+INC-010,2027-01-02 11:42:04,4688,Process Creation,USER,,C:\Windows\System32\SecurityHealth\10.0.29700.1004-0\SecurityHealthHost.exe,,,CONTEXT

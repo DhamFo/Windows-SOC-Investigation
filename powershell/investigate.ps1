@@ -8,7 +8,7 @@ $OutputFile = Join-Path $OutputFolder "real_security_event.csv"
 
 # Event selected for investigation
 
-$EventIDs = @(4624, 4625, 4634, 4672, 4628, 4720, 4732, 4740)
+$EventIDs = @(4624, 4625, 4634, 4672, 4688, 4720, 4732, 4740)
 
 $StartTime = (Get-Date).AddDays(-$Days)
 

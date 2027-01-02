@@ -1,17 +1,17 @@
 # Windows SOC Automated Incident Report
 
-Generated: 2026-12-31 18:11:07
+Generated: 2027-01-02 11:59:57
 
 Total incidents: 2
 
 ---
 
 - Account: admin
-- Risk score: 35/100
-- Severity: MEDIUM
+- Risk score: 70/100
+- Severity: HIGH
 - First seen: 2026-12-29 10:12:30
 - Last seen: 2026-12-29 10:13:32
-- Related alerts: 2
+- Related alerts: 3
 
 ### Detected Activities
 
@@ -21,6 +21,13 @@ Total incidents: 2
   - Technique ID: T1110
   - Sub-technique: Password Guessing
   - Sub-technique ID: T1110.001
+
+- **2026-12-29 10:13:30** -Successful login after 5 failed attempts CRITICAL
+  - MITRE Tactic: Initial Access
+  - MITRE Technique: Valid Accounts
+  - Technique ID: T1078
+  - Sub-technique: Not specified
+  - Sub-technique ID: N/A
 
 - **2026-12-29 10:13:32** -Special privileges assigned MEDIUM
   - MITRE Tactic: Unmapped
@@ -32,8 +39,9 @@ Total incidents: 2
 
 ### Recommendations 
 
-- Review the detected security activity.
-- Monitor the affected account.
+- Investigate suspicious authentication activity.
+- Review account and privilege changes.
+- Verify whether the activity was authorized.
 
 ---
 

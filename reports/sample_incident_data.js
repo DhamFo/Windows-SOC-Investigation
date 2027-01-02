@@ -1,12 +1,12 @@
 window.INCIDENT_DATA = {
-    "generated_at": "2026-12-31 18:11:07",
+    "generated_at": "2027-01-02 11:59:57",
     "total_incidents": 2,
     "incidents": [
         {
             "id": "INC-001",
             "account": "admin",
-            "score": 35,
-            "severity": "MEDIUM",
+            "score": 70,
+            "severity": "HIGH",
             "first_seen": "2026-12-29 10:12:30",
             "last_seen": "2026-12-29 10:13:32",
             "alerts": [
@@ -22,6 +22,19 @@ window.INCIDENT_DATA = {
                     "mitre_technique_id": "T1110",
                     "mitre_sub_technique": "Password Guessing",
                     "mitre_sub_technique_id": "T1110.001"
+                },
+                {
+                    "types": "successful_login_after_failures",
+                    "severity": "CRITICAL",
+                    "account": "admin",
+                    "ip": "208.0.113.45",
+                    "time": "2026-12-29 10:13:30",
+                    "description": "Successful login after 5 failed attempts",
+                    "mitre_tactic": "Initial Access",
+                    "mitre_technique": "Valid Accounts",
+                    "mitre_technique_id": "T1078",
+                    "mitre_sub_technique": "Not specified",
+                    "mitre_sub_technique_id": "N/A"
                 },
                 {
                     "types": "special_privileges",
